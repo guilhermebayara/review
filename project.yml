@@ -43,6 +43,8 @@ targets:
         CFBundleLocalizations: [en, pt-BR]
         LSApplicationCategoryType: public.app-category.productivity
         LSMinimumSystemVersion: $(MACOSX_DEPLOYMENT_TARGET)
+        # Ícone Lente, montado para o Icon Composer em App/AppIcon.icon (docs/briefs/icone.md).
+        CFBundleIconName: $(ASSETCATALOG_COMPILER_APPICON_NAME)
         # Abre PDF como visualizador, sem tomar o lugar do app padrão da pessoa.
         CFBundleDocumentTypes:
           - CFBundleTypeName: PDF
@@ -76,8 +78,11 @@ targets:
       configs:
         Debug:
           PRODUCT_NAME: Review Debug
+          # Variante de homologação, como no Uai: a Lente com aro e faixa DEBUG na frente.
+          ASSETCATALOG_COMPILER_APPICON_NAME: AppIconDebug
         Release:
           PRODUCT_NAME: Review
+          ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
 schemes:
   Review:
     build:

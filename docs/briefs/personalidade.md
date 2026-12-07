@@ -40,12 +40,16 @@ Os valores abaixo vêm do código do artboard e são os tokens em SwiftUI (App/V
 | Ciano de registro, texto | #08789C | #5CCBEE | Números das seções, número da anotação |
 | Âmbar, texto | #7A4800 | #F2B95C | Só privacidade: botão do escudo, etiquetas de dado pessoal |
 | Âmbar, fundo | rgba(224,150,0,.18) | rgba(240,170,40,.16) | Etiquetas de tipo (CPF, e-mail) |
+| Verde floresta, chapa | #24493F a #0C1F1B (degradê) | #16241F a #050A09 (degradê) | Ícone do app (07/12, docs/briefs/icone.md). Ainda sem papel na interface e sem token em Cores.swift |
+| Verde floresta, linhas | #2F5C50 (chapa), #3A7363 (ampliadas) | #1F3630 (chapa), #2A5247 (ampliadas) | Retícula do ícone |
 | Mesa | #DCDAD5 | #151514 | Fundo atrás da página |
 | Grade da mesa | rgba(0,0,0,.045) | rgba(255,255,255,.035) | Linhas de 1 px a cada 24 px |
 | Painel lateral | #EBE9E5 | #292826 | Barra lateral e Ferramentas |
 | Cartão | #FFFFFF | #33322F | Ficha do PDF, campos, cartões do fluxo |
 
 O ciano nunca vira cor de botão, de seleção ou de texto corrido. Se aparecer fora de marca, identidade ou conclusão, é defeito.
+
+O verde floresta entrou na paleta pelo ícone Lente (Gui, 07/12). O marinho e o ciano da interface não mudam. Onde o verde aparece dentro do app fica para decisão do Gui.
 
 ### Página e mesa
 
@@ -75,11 +79,10 @@ O ciano nunca vira cor de botão, de seleção ou de texto corrido. Se aparecer 
 ### Identidade
 
 - Mira: círculo de raio 6,5 em caixa de 24, com cruz de ponta a ponta. Na barra lateral, mira de 18 px em ciano ao lado de "Review" em 15 px negrito.
-- A lupa é o parentesco com o Preview. O ícone do app ainda não está decidido (veja abaixo).
+- A lupa é o parentesco com o Preview. O ícone do app é a Lente, decidida em 07/12 (docs/briefs/icone.md).
 
 ## Em aberto, sem decisão
 
-- Ícone do app: Mira está na lista curta, ainda básica, e pede estudo próprio no projeto de chats.
 - O que a Oficina herda desta personalidade. A base comum (casca de Mac, adaptador de arquivos, visual) não muda por este brief.
 
 ## O que não entra
