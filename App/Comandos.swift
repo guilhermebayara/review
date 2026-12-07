@@ -10,6 +10,12 @@ struct ComandosDoReview: Commands {
         // O item padrão do painel lateral (InspectorCommands) saía com tradução misturada do
         // sistema ("Inspetor de Show"). O Review usa o próprio, com o nome do painel.
         CommandGroup(after: .toolbar) {
+            Button(leitor?.barraVisivel == false ? "Mostrar Barra Lateral" : "Ocultar Barra Lateral") {
+                leitor?.barraVisivel.toggle()
+            }
+            .keyboardShortcut("s", modifiers: [.control, .command])
+            .disabled(leitor == nil)
+
             Button(leitor?.ferramentasVisiveis == false ? "Mostrar Ferramentas" : "Ocultar Ferramentas") {
                 leitor?.ferramentasVisiveis.toggle()
             }

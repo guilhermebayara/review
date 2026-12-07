@@ -55,7 +55,7 @@ struct PainelDeFerramentas: View {
                     if secoes.isEmpty {
                         Text("Nenhuma ferramenta com “\(busca)”.")
                             .font(.callout)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(Cores.tintaTerciaria)
                             .padding(10)
                     }
                     ForEach(secoes) { secao in
@@ -77,20 +77,20 @@ private struct CampoDeBusca: View {
     var body: some View {
         HStack(spacing: 6) {
             Image(systemName: "magnifyingglass")
-                .foregroundStyle(.tertiary)
+                .foregroundStyle(Cores.tintaTerciaria)
             TextField("Buscar ferramenta", text: $texto)
                 .textFieldStyle(.plain)
                 .focused(emFoco)
                 .onExitCommand { texto = "" }
             Text("⌘K")
                 .font(.system(size: 11))
-                .foregroundStyle(.tertiary)
+                .foregroundStyle(Cores.tintaTerciaria)
                 .accessibilityHidden(true)
         }
         .padding(.horizontal, 9)
         .frame(height: 30)
         .background(Cores.cartao, in: .rect(cornerRadius: 7))
-        .overlay(RoundedRectangle(cornerRadius: 7).strokeBorder(.separator))
+        .overlay(RoundedRectangle(cornerRadius: 7).strokeBorder(Cores.fio))
     }
 }
 
@@ -114,13 +114,13 @@ struct CartaoDaFicha: View {
             if ficha.protegido {
                 Label("Protegido por senha. A ficha completa aparece depois de destrancar.", systemImage: "lock")
                     .font(.system(size: 11))
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Cores.tintaTerciaria)
             }
         }
         .padding(.horizontal, 12)
         .padding(.vertical, 10)
         .background(Cores.cartao, in: .rect(cornerRadius: 10))
-        .overlay(RoundedRectangle(cornerRadius: 10).strokeBorder(.separator))
+        .overlay(RoundedRectangle(cornerRadius: 10).strokeBorder(Cores.fio))
         .accessibilityElement(children: .contain)
         .accessibilityLabel("Ficha do PDF")
     }
@@ -130,7 +130,7 @@ struct CartaoDaFicha: View {
             Text(rotulo.uppercased())
                 .font(.system(size: 10, weight: .semibold))
                 .tracking(0.8)
-                .foregroundStyle(.tertiary)
+                .foregroundStyle(Cores.tintaTerciaria)
             Text(valor)
                 .font(Mono.fonte(11.5))
                 .lineLimit(1)
@@ -155,10 +155,10 @@ private struct SecaoView: View {
                 Text(secao.nome.uppercased())
                     .font(.system(size: 10, weight: .semibold))
                     .tracking(0.9)
-                    .foregroundStyle(.tertiary)
+                    .foregroundStyle(Cores.tintaTerciaria)
                     .fixedSize()
                 Rectangle()
-                    .fill(.separator)
+                    .fill(Cores.fio)
                     .frame(height: 1)
             }
             .padding(EdgeInsets(top: 14, leading: 8, bottom: 4, trailing: 8))
@@ -173,11 +173,11 @@ private struct SecaoView: View {
                         Spacer(minLength: 6)
                         Text(ferramenta.detalhe)
                             .font(Mono.fonte(10.5))
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(Cores.tintaTerciaria)
                             .lineLimit(1)
                         Image(systemName: "chevron.right")
                             .font(.system(size: 9, weight: .semibold))
-                            .foregroundStyle(.tertiary)
+                            .foregroundStyle(Cores.tintaTerciaria)
                     }
                 }
                 .buttonStyle(LinhaDeFerramenta())
@@ -202,7 +202,7 @@ private struct LinhaDeFerramenta: ButtonStyle {
                 .frame(minHeight: 28)
                 .contentShape(.rect)
                 .background(
-                    Color.primary.opacity(configuration.isPressed ? 0.09 : (sobre ? 0.05 : 0)),
+                    configuration.isPressed || sobre ? Cores.passarMouse : Color.clear,
                     in: .rect(cornerRadius: 8)
                 )
                 .onHover { sobre = $0 }
@@ -221,7 +221,7 @@ private struct PainelDaFerramenta: View {
                 Label("Ferramentas", systemImage: "chevron.left")
             }
             .buttonStyle(.borderless)
-            .foregroundStyle(.secondary)
+            .foregroundStyle(Cores.tintaTerciaria)
             .keyboardShortcut(.cancelAction)
             .padding(.horizontal, 6)
             .padding(.top, 6)
@@ -232,13 +232,13 @@ private struct PainelDaFerramenta: View {
                 .padding(.top, 8)
             Text(ferramenta.detalhe)
                 .font(Mono.fonte(10.5))
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Cores.tintaTerciaria)
                 .padding(.horizontal, 8)
                 .padding(.top, 2)
 
             Text("Esta ferramenta ainda não foi construída. Ela entra quando o recorte da primeira versão for decidido.")
                 .font(.callout)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Cores.tintaTerciaria)
                 .fixedSize(horizontal: false, vertical: true)
                 .padding(.horizontal, 8)
                 .padding(.top, 14)

@@ -1,3 +1,4 @@
+import AppKit
 import SwiftUI
 
 enum Preferencias {
@@ -6,10 +7,13 @@ enum Preferencias {
 }
 
 /// A janela de um PDF, na base A "Documento no centro": miniaturas à esquerda, a página na mesa
-/// e o painel de Ferramentas à direita.
+/// e o painel de Ferramentas à direita. A casca é desenhada pelo app, como no BFO: barra de título
+/// oculta, os três botões da janela na linha do topo de 52 pt, barra lateral, linha do documento e
+/// painel nas cores do artboard.
 struct JanelaDoDocumento: View {
     @State private var modelo: ModeloDoLeitor
     @SceneStorage("ferramentasVisiveis") private var ferramentasVisiveis = true
+    @SceneStorage("barraVisivel") private var barraVisivel = true
     @AppStorage(Preferencias.marcas) private var marcas = true
 
     init(documento: DocumentoPDF, arquivo: URL?) {
@@ -17,28 +21,41 @@ struct JanelaDoDocumento: View {
     }
 
     var body: some View {
-        NavigationSplitView {
-            BarraLateral(modelo: modelo)
-                .navigationSplitViewColumnWidth(min: 180, ideal: 216, max: 320)
-        } detail: {
-            mesa
+        HStack(spacing: 0) {
+            if modelo.barraVisivel {
+                BarraLateral(modelo: modelo)
+                    .frame(width: Medidas.larguraDaBarraLateral)
+                    .background(Cores.painel)
+                Fio()
+            }
+            VStack(spacing: 0) {
+                BarraDoDocumento(modelo: modelo, marcas: $marcas)
+                Fio(direcao: .horizontal)
+                HStack(spacing: 0) {
+                    mesa
+                    if modelo.ferramentasVisiveis {
+                        Fio()
+                        PainelDeFerramentas(modelo: modelo)
+                            .frame(width: Medidas.larguraDasFerramentas)
+                            .background(Cores.painel)
+                    }
+                }
+            }
         }
-        .inspector(isPresented: $modelo.ferramentasVisiveis) {
-            PainelDeFerramentas(modelo: modelo)
-                .inspectorColumnWidth(min: 260, ideal: 300, max: 380)
-        }
-        .toolbar { barra }
-        .toolbar(removing: .title)
+        .foregroundStyle(Cores.tinta)
+        .background(Cores.fundo)
+        .background(MolduraDaJanela())
+        .ignoresSafeArea()
         .navigationTitle(modelo.nomeDoArquivo)
         .focusedSceneValue(modelo)
-        .frame(minWidth: 900, minHeight: 600)
+        .frame(minWidth: 960, minHeight: 620)
         .task {
             modelo.ferramentasVisiveis = ferramentasVisiveis
+            modelo.barraVisivel = barraVisivel
             modelo.preparar()
         }
-        .onChange(of: modelo.ferramentasVisiveis) { _, visiveis in
-            ferramentasVisiveis = visiveis
-        }
+        .onChange(of: modelo.ferramentasVisiveis) { _, visiveis in ferramentasVisiveis = visiveis }
+        .onChange(of: modelo.barraVisivel) { _, visivel in barraVisivel = visivel }
         .onChange(of: modelo.buscaPedida) { _, pedida in
             if pedida { modelo.ferramentasVisiveis = true }
         }
@@ -57,68 +74,88 @@ struct JanelaDoDocumento: View {
                 LeitorPDF(modelo: modelo, marcasLigadas: marcas)
             }
         }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Color(nsColor: .mesa))
         .seloConferido(modelo.selo)
     }
+}
 
-    @ToolbarContentBuilder
-    private var barra: some ToolbarContent {
-        // Nome do arquivo e, abaixo, a linha de detalhe em mono ("p. 03/12 · A4 · 2,4 MB").
-        ToolbarItem(placement: .navigation) {
-            VStack(alignment: .leading, spacing: 0) {
+/// A linha do documento, no alto da mesa: nome do arquivo com a linha de detalhe em mono à
+/// esquerda; à direita, a cápsula da mesa (marcas da prova e zoom) e o botão Ferramentas.
+private struct BarraDoDocumento: View {
+    let modelo: ModeloDoLeitor
+    @Binding var marcas: Bool
+
+    var body: some View {
+        HStack(spacing: 12) {
+            if !modelo.barraVisivel {
+                // Sem a barra lateral, os três botões da janela ficam nesta linha.
+                Color.clear.frame(width: Medidas.recuoDosBotoesDaJanela - 14)
+                Button { modelo.barraVisivel = true } label: {
+                    Image(systemName: "sidebar.left")
+                }
+                .buttonStyle(BotaoDeIcone())
+                .help("Mostrar barra lateral (⌃⌘S)")
+            }
+
+            VStack(alignment: .leading, spacing: 1) {
                 Text(modelo.nomeDoArquivo)
                     .font(.system(size: 13, weight: .semibold))
                     .lineLimit(1)
                     .truncationMode(.middle)
                 Text(modelo.linhaDeDetalhe)
                     .font(Mono.fonte(11))
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Cores.tintaTerciaria)
                     .contentTransition(.numericText())
             }
-            .padding(.horizontal, 6)
-            .frame(maxWidth: 320, alignment: .leading)
             .accessibilityElement(children: .combine)
-        }
-        .sharedBackgroundVisibility(.hidden)
 
-        // Grupo da mesa: marcas da prova e zoom.
-        ToolbarItemGroup(placement: .primaryAction) {
-            Toggle(isOn: $marcas) {
-                Label {
-                    Text("Marcas da prova")
-                } icon: {
+            Spacer(minLength: 12)
+
+            Capsula {
+                Button { marcas.toggle() } label: {
                     Image(nsImage: Self.iconeDaMira)
+                        .renderingMode(.template)
                 }
-            }
-            .help("Mostrar marcas da prova (⌥⌘M)")
+                .buttonStyle(BotaoDaCapsula(ligado: marcas))
+                .help("Mostrar marcas da prova (⌥⌘M)")
+                .accessibilityLabel("Marcas da prova")
+                .accessibilityAddTraits(marcas ? .isSelected : [])
 
-            Menu {
-                Button("Ajustar à janela") { modelo.ajustarAJanela() }
-                Divider()
-                ForEach(ModeloDoLeitor.niveisDeZoom, id: \.self) { nivel in
-                    Button("\(Int(nivel * 100))%") { modelo.definirEscala(nivel) }
+                Menu {
+                    Button("Ajustar à janela") { modelo.ajustarAJanela() }
+                    Divider()
+                    ForEach(ModeloDoLeitor.niveisDeZoom, id: \.self) { nivel in
+                        Button("\(Int(nivel * 100))%") { modelo.definirEscala(nivel) }
+                    }
+                } label: {
+                    Text(modelo.porcentagem)
+                        .monospacedDigit()
                 }
-            } label: {
-                Text(modelo.porcentagem)
-                    .monospacedDigit()
+                .menuStyle(.button)
+                .buttonStyle(BotaoDaCapsula())
+                .menuIndicator(.hidden)
+                .fixedSize()
+                .help("Zoom")
+                .disabled(modelo.documento == nil)
             }
-            .menuIndicator(.hidden)
-            .help("Zoom")
-            .disabled(modelo.documento == nil)
-        }
 
-        ToolbarSpacer(.fixed, placement: .primaryAction)
-
-        ToolbarItem(placement: .primaryAction) {
             Button {
                 modelo.ferramentasVisiveis.toggle()
             } label: {
-                Label("Ferramentas", systemImage: "square.grid.2x2")
-                    .labelStyle(.titleAndIcon)
+                HStack(spacing: 6) {
+                    Image(systemName: "square.grid.2x2")
+                    Text("Ferramentas")
+                    Text("⌘K").fontWeight(.regular).opacity(0.8)
+                }
             }
-            .buttonStyle(.glassProminent)
-            .help("Ferramentas. ⌘K busca uma ferramenta.")
+            .buttonStyle(BotaoPrincipal())
+            .help(modelo.ferramentasVisiveis ? "Ocultar Ferramentas (⌃⌘I)" : "Mostrar Ferramentas (⌃⌘I)")
         }
+        .padding(.horizontal, 14)
+        .frame(height: Medidas.linhaDoTopo)
+        .background(Cores.barraDoDocumento)
+        .arrastaAJanela()
     }
 
     @MainActor private static let iconeDaMira = Mira.imagem(tamanho: 16, tracoNaCaixa: 1.7)

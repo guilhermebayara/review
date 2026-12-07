@@ -22,6 +22,8 @@ final class ModeloDoLeitor {
     private(set) var selo: Selo?
     /// Painel de Ferramentas aberto. A janela guarda o valor entre aberturas.
     var ferramentasVisiveis = true
+    /// Barra lateral das miniaturas aberta. A janela guarda o valor entre aberturas.
+    var barraVisivel = true
     /// Ligado por ⌘K: a janela mostra as Ferramentas e o painel põe o foco na busca e desliga.
     var buscaPedida = false
 

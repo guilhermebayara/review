@@ -8,6 +8,11 @@ struct ReviewApp: App {
         DocumentGroup(viewing: DocumentoPDF.self) { arquivo in
             JanelaDoDocumento(documento: arquivo.document, arquivo: arquivo.fileURL)
         }
+        // A casca é do app, como no BFO: sem barra de título desenhada, com os três botões da
+        // janela sobre a linha do topo (MolduraDaJanela).
+        .windowStyle(.hiddenTitleBar)
+        .defaultSize(width: 1360, height: 860)
+        .windowResizability(.contentMinSize)
         .commands { ComandosDoReview() }
     }
 }

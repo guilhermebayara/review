@@ -28,7 +28,7 @@ Em aberto: o ícone, e o que a Oficina herda dessa personalidade.
 
 ## Medidas tiradas do artboard
 
-Os valores abaixo vêm do código do artboard. São o ponto de partida para os tokens em SwiftUI; onde o macOS 27 já tem um padrão (material, controle, raio de janela), vale o padrão do sistema e o valor daqui serve só de referência de tom.
+Os valores abaixo vêm do código do artboard e são os tokens em SwiftUI (App/Visual/Cores.swift). A casca é desenhada pelo app, como no BFO e no Uai: barra lateral, linha do topo, painel de Ferramentas e cápsulas usam estas cores, e não o material do sistema. O Gui pediu isso em 07/12, ao ver a primeira versão com cara de Mac padrão demais. Os menus continuam do sistema, e o marinho chega aos controles dele como cor de destaque.
 
 ### Cores
 

@@ -27,11 +27,14 @@ struct SeloConferido: View {
                 titulo.fontWeight(.semibold)
                 Text(selo.detalhe)
                     .font(.system(size: 11))
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Cores.tintaTerciaria)
             }
         }
         .padding(EdgeInsets(top: 8, leading: 10, bottom: 8, trailing: 14))
-        .glassEffect(.regular, in: .rect(cornerRadius: 14))
+        // A mesma cápsula de vidro dos grupos da linha do documento, com raio de 14.
+        .background(Cores.vidro, in: .rect(cornerRadius: 14))
+        .overlay(RoundedRectangle(cornerRadius: 14).strokeBorder(Cores.fio))
+        .shadow(color: .black.opacity(0.1), radius: 2, y: 1)
         .accessibilityElement(children: .combine)
     }
 

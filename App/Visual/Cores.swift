@@ -7,10 +7,34 @@ import SwiftUI
 // Regra do brief: o ciano nunca vira botão, seleção ou texto corrido. Ele só aparece em marca,
 // identidade e conclusão. O âmbar fica só para privacidade.
 //
-// Onde o macOS 27 tem padrão (material da barra lateral e das Ferramentas, controles, raio da
-// janela), vale o do sistema. O marinho chega aos controles como cor de destaque do app, pelo
-// AccentColor do catálogo de recursos.
+// A casca é desenhada pelo app, como no BFO e no Uai: barra lateral, linha do topo, painel e
+// cápsulas usam as cores do artboard, e não o material do sistema (Gui, 07/12, depois da primeira
+// conferência). O marinho também chega aos controles do sistema como cor de destaque do app,
+// pelo AccentColor do catálogo de recursos.
 enum Cores {
+    // MARK: Superfícies
+
+    /// Fundo da janela.
+    static let fundo = Color(nsColor: .dinamica(claro: 0xF5F4F1, escuro: 0x1F1E1D))
+    /// Barra lateral e painel de Ferramentas.
+    static let painel = Color(nsColor: .dinamica(claro: 0xEBE9E5, escuro: 0x292826))
+    /// Linha do topo do documento.
+    static let barraDoDocumento = Color(nsColor: .dinamica(claro: 0xFBFAF8, escuro: 0x2C2B29))
+    /// Cápsula de vidro dos grupos de botões e do selo.
+    static let vidro = Color(nsColor: .dinamica(claro: 0xFFFFFF, alfaClaro: 0.82, escuro: 0x3E3D3A, alfaEscuro: 0.86))
+    /// Fio de 1 pt entre áreas e em volta de cartões.
+    static let fio = Color(nsColor: .dinamica(claro: 0x000000, alfaClaro: 0.11, escuro: 0xFFFFFF, alfaEscuro: 0.11))
+    /// Fundo ao passar o mouse.
+    static let passarMouse = Color(nsColor: .dinamica(claro: 0x000000, alfaClaro: 0.05, escuro: 0xFFFFFF, alfaEscuro: 0.06))
+
+    // MARK: Tinta
+
+    static let tinta = Color(nsColor: .dinamica(claro: 0x1D1D1F, escuro: 0xF3F2EF))
+    static let tintaSecundaria = Color(nsColor: .dinamica(claro: 0x55544F, escuro: 0xBDBBB5))
+    static let tintaTerciaria = Color(nsColor: .dinamica(claro: 0x62615C, escuro: 0xA09E98))
+
+    // MARK: Marca
+
     /// Marinho para texto e ícone.
     static let marinho = Color(nsColor: .dinamica(claro: 0x1B48B0, escuro: 0x9DB9FF))
     /// Marinho preenchido: botão principal e controle ligado.

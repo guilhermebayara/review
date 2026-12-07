@@ -1,3 +1,4 @@
+import AppKit
 import Regras
 import SwiftUI
 
@@ -8,9 +9,28 @@ struct BarraLateral: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
+            // Linha do topo: os três botões da janela à esquerda (postos pela MolduraDaJanela),
+            // ocultar a barra e abrir PDF à direita.
+            HStack(spacing: 2) {
+                Spacer(minLength: Medidas.recuoDosBotoesDaJanela)
+                Button { modelo.barraVisivel = false } label: {
+                    Image(systemName: "sidebar.left")
+                }
+                .buttonStyle(BotaoDeIcone())
+                .help("Ocultar barra lateral (⌃⌘S)")
+                Button { NSDocumentController.shared.openDocument(nil) } label: {
+                    Image(systemName: "folder")
+                }
+                .buttonStyle(BotaoDeIcone())
+                .help("Abrir PDF (⌘O)")
+            }
+            .padding(.horizontal, 8)
+            .frame(height: Medidas.linhaDoTopo)
+            .arrastaAJanela()
+
             Identidade()
-                .padding(.horizontal, 14)
-                .padding(.top, 4)
+                .padding(.horizontal, 16)
+                .padding(.top, 2)
                 .padding(.bottom, 10)
             Miniaturas(modelo: modelo)
         }
@@ -72,7 +92,7 @@ private struct Miniatura: View {
                 folha
                 Text(Numeracao.pagina(indice + 1, digitos: Numeracao.digitos(total: modelo.totalDePaginas)))
                     .font(Mono.fonte(11))
-                    .foregroundStyle(selecionada ? HierarchicalShapeStyle.primary : HierarchicalShapeStyle.secondary)
+                    .foregroundStyle(selecionada ? Cores.tinta : Cores.tintaTerciaria)
             }
             .contentShape(.rect)
         }
