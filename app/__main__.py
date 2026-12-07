@@ -1,4 +1,4 @@
-import uvicorn
+from app.desktop import launch
 
 if __name__ == "__main__":
-    uvicorn.run("app.main:app", host="127.0.0.1", port=5100, access_log=False)
+    launch()

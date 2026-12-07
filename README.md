@@ -1,22 +1,24 @@
 # Review
 
-Review is a free, local PDF utility. It listens only on your computer, at [http://127.0.0.1:5100](http://127.0.0.1:5100). It does not create an account, does not send files anywhere, and does not collect usage data.
+Review is a free, local PDF utility. `python -m app` opens it in its own window. It does not create an account, does not send files anywhere, and does not collect usage data.
 
-The repository started empty. A native Swift app could not be built or tested on this Linux machine, so Review is a small Python 3.12 app: FastAPI serves one HTML page, and HTMX submits the forms without a full page reload. PDF work uses PyMuPDF. Markdown is turned into HTML with Python-Markdown and placed on the page with PyMuPDF Story. Compression uses Ghostscript’s `/screen`, `/ebook`, and `/printer` presets. OCR uses ocrmypdf and Tesseract. Office conversion uses headless LibreOffice. Those three programs are optional. If one is missing, the page says so and gives the install command.
+The window is native: WebKit on macOS, WebKitGTK on Linux, through pywebview. The tools run in that window. A small service on `127.0.0.1` exists only for the window. It is not a site you open in a browser. A Swift/Xcode app could not be built or tested on this Linux machine, so the window hosts the same Python tools that the tests cover. PDF work uses PyMuPDF. Markdown uses Python-Markdown and PyMuPDF Story. Compression uses Ghostscript’s `/screen`, `/ebook`, and `/printer` presets. OCR uses ocrmypdf and Tesseract. Office conversion uses headless LibreOffice. Those three programs are optional. If one is missing, the window says so and gives the install command.
 
 The interface is English.
 
 ## Privacy
 
-- The server binds to `127.0.0.1` only.
+- The window talks only to `127.0.0.1` on this computer.
 - Uploads are copies in a temporary folder. Review never writes back to the original file.
-- Every result is a new download. Replacing an existing file is left to your browser’s save dialog.
+- Save uses the system save dialog. Replacing an existing file is that dialog’s choice, not an overwrite of the file you opened.
 - The temporary copy is deleted after the download is sent, and **Clear session** deletes the rest of that session.
 - The app does not log document text, passwords, or file bytes.
 
 ## Install
 
-Python 3.12 and a virtual environment:
+Python 3.12, pywebview, and a virtual environment.
+
+macOS (the window uses the system WebKit):
 
 ```bash
 python3 -m venv .venv
@@ -24,10 +26,13 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-On Debian or Ubuntu, if `python3 -m venv` fails:
+Debian or Ubuntu (the window uses WebKitGTK, so the virtual environment must see the system libraries):
 
 ```bash
-sudo apt install python3.12-venv
+sudo apt install python3.12-venv python3-gi python3-gi-cairo gir1.2-gtk-3.0 gir1.2-webkit2-4.1
+python3 -m venv --system-site-packages .venv
+source .venv/bin/activate
+pip install -r requirements.txt
 ```
 
 Optional tools, used only by the features that name them:
@@ -59,9 +64,16 @@ source .venv/bin/activate
 python -m app
 ```
 
-Open [http://127.0.0.1:5100](http://127.0.0.1:5100). Leave that terminal running. Quit with Ctrl+C.
+The Review window opens. Quit by closing the window.
 
-There is no separate package step. The app is the Python process above. It is not a signed Mac `.app`.
+A signed `Review.app` has to be built on a Mac. From the project directory, with the virtual environment active:
+
+```bash
+pip install pyinstaller
+pyinstaller --windowed --name Review --collect-all webview app/__main__.py
+```
+
+That command was not run here. This Linux machine can open the native window, and it cannot produce an Apple app bundle.
 
 ## Test
 
@@ -70,7 +82,7 @@ source .venv/bin/activate
 pytest
 ```
 
-`pytest` runs the automated checks: merge order, split ranges such as `1-3, 6, 8-10`, reorder (including rotate and a thumbnail request), Markdown to a non-empty PDF, redaction (including a refusal when the phrase is still present), compare, forms, passwords, metadata, and, when the programs are installed, Ghostscript compression, OCR, and LibreOffice.
+`pytest` runs the automated checks: merge order, split ranges such as `1-3, 6, 8-10`, reorder (including rotate and a thumbnail request), Markdown to a non-empty PDF, redaction (including a refusal when the phrase is still present), compare, forms, passwords, metadata, the local service used by the window, and, when the programs are installed, Ghostscript compression, OCR, and LibreOffice. On this machine `python -m app` opened a window titled Review, with no address bar, showing the home screen.
 
 ## What the page does
 
@@ -98,13 +110,13 @@ pytest
 
 **Office.** LibreOffice converts Word, ODT, RTF, PowerPoint, and Excel files to PDF, and PDF or those text documents to `.docx`. PDF to Word is a reconstruction. Layout can change.
 
-**Clear session** deletes temporary files for this browser session and returns to Home.
+**Clear session** deletes temporary files for this window and returns to Home.
 
 Dragging a file onto a dashed area fills the file picker. You can also use the system file dialog.
 
 ## Limits
 
-- Not a native Mac app bundle. Use the local page above.
+- The window is native WebKit, not a browser tab. A signed `Review.app` still has to be built on macOS. The PyInstaller command above was not run on this machine.
 - PDFs over 80 MB, Office files over 40 MB, and Markdown over 1 MB are refused. More than 300 pages is refused. Merge accepts up to 15 files.
 - Password-protected PDFs need the password. One password box is used for every file in a merge.
 - Phrase redaction finds text PyMuPDF can search. Text that exists only inside a picture is not found that way. Drawn boxes blank the area, including image pixels that overlap the box.
@@ -118,6 +130,7 @@ Dragging a file onto a dashed area fills the file picker. You can also use the s
 
 ## Libraries
 
+- pywebview for the native window (WebKit on macOS, WebKitGTK on Linux)
 - FastAPI, Uvicorn, HTMX (vendored in `app/static/htmx.min.js`)
 - PyMuPDF (AGPL) for PDF reading and writing
 - Python-Markdown (BSD) for Markdown
