@@ -49,12 +49,9 @@ Critério do Gui (07/12): vence o caminho que entrega o melhor resultado final, 
 
 A) SwiftUI nativo. É o que entrega o app de Mac de verdade, segue o jeito que a casa já compila e testa, dá OCR melhor sem empacotar nada, e serve igual para a Oficina. O conceito entra como especificação e banco de casos de teste, e a interface nova vem do projeto de chats.
 
-## Pergunta ao Gui
+## Decisão
 
-Qual casca vale para o Review e para a Oficina?
-A) SwiftUI nativo (recomendada)
-B) Tauri 2
-C) Electron
+SwiftUI nativo, para o Review e para a Oficina (Gui, 07/12).
 
 ## Fontes
 

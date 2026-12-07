@@ -7,4 +7,4 @@ O que foi decidido e não está no "a construir" do painel. Item grande ganha br
 - Review vem antes da Oficina (Gui).
 - O oficial começa no repo review, com estrutura nova. Do review-concepts vem só o que servir, junto com os testes. Critério do Gui: o caminho que entrega o melhor resultado final, mesmo que custe mais código.
 - Interface nova, a partir de um conceito visual que o Gui traz do projeto de chats. O visual do conceito, feito no Antigravity, fica só como referência de escopo.
-- A casca de Mac é decidida pelo Gui com base no brief docs/briefs/casca-mac.md.
+- Casca de Mac: SwiftUI nativo, com PDFKit e motores locais, para o Review e para a Oficina (Gui, pelo brief docs/briefs/casca-mac.md). Do conceito vêm o escopo, a lógica do parser de intervalos, o desenho do diff e os casos de teste, reescritos em Swift.

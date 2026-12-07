@@ -1,7 +1,7 @@
 # Painel: Review
 
 Quem escreve aqui é o coordenador do Review. Regras em CLAUDE.md.
-Atualizado: 07/12/2026, 14h30 (planejamento inicial).
+Atualizado: 07/12/2026, 14h45 (casca de Mac escolhida).
 
 ## Situação
 
@@ -14,14 +14,15 @@ Atualizado: 07/12/2026, 14h30 (planejamento inicial).
 - Só PDF. Review e Oficina são apps separados com base comum (casca de Mac, adaptador de arquivos, visual); juntar só com o Gui (07/12).
 - Local, sem conta e sem envio de documento para fora.
 - Review antes da Oficina; estrutura nova no review, trazendo do conceito só o que servir; interface nova vinda do projeto de chats (07/12, docs/decisoes.md).
+- Casca de Mac: SwiftUI nativo, comum com a Oficina (07/12, docs/briefs/casca-mac.md).
 
 ## Pendências do Gui
 
-- Escolher a casca de Mac pelo brief docs/briefs/casca-mac.md (sugestão: SwiftUI nativo).
-- Trazer do projeto de chats o conceito visual do Review, quando a casca estiver escolhida.
+- Trazer do projeto de chats o conceito visual do Review.
+- Levar ao coordenador da Oficina que a casca comum é SwiftUI nativo.
 
 ## A construir
 
-1. Fundação: projeto na casca escolhida, com o que servir do conceito e os testes.
+1. Fundação: projeto SwiftUI, com o que servir do conceito e os testes.
 2. Recorte da primeira versão: quais das 13 ferramentas entram primeiro.
 3. Tarja de verdade e senha: brief próprio e revisão de outra família.
