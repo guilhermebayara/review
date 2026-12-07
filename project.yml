@@ -43,6 +43,8 @@ targets:
         CFBundleLocalizations: [en, pt-BR]
         LSApplicationCategoryType: public.app-category.productivity
         LSMinimumSystemVersion: $(MACOSX_DEPLOYMENT_TARGET)
+        # Ícone Lente, montado para o Icon Composer em App/AppIcon.icon (docs/briefs/icone.md).
+        CFBundleIconName: $(ASSETCATALOG_COMPILER_APPICON_NAME)
         # Abre PDF como visualizador, sem tomar o lugar do app padrão da pessoa.
         CFBundleDocumentTypes:
           - CFBundleTypeName: PDF
@@ -70,6 +72,8 @@ targets:
         GENERATE_INFOPLIST_FILE: NO
         # Marinho preenchido como cor de destaque (App/Recursos/Assets.xcassets).
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        # O mesmo ícone no Review e no Review Debug, por enquanto.
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         # O Xcode acrescenta ao catálogo de textos o que aparecer de novo no código.
         SWIFT_EMIT_LOC_STRINGS: YES
         LOCALIZATION_PREFERS_STRING_CATALOGS: YES
