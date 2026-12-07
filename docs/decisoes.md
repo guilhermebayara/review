@@ -12,7 +12,6 @@ O que foi decidido e não está no "a construir" do painel. Item grande ganha br
 - Editar o texto que já existe no PDF continua fora, como no conceito.
 - O Review pede macOS 27 no mínimo, a versão do Mac do Gui (Gui). A fundação tinha herdado 26 do molde do BFO.
 - Personalidade visual do Review: prova gráfica, a mesa do revisor, em versão não literal, sobre a base A "Documento no centro", nos padrões do macOS 27 e com interface própria (Gui, artefato https://claude.ai/artifact/Cjhgx19GhZw3PnUi5DQWHD, artboard "Prova gráfica · rodada 3, painéis"). Marinho como cor-chave, ciano de registro só em marcas, identidade e conclusão, âmbar só para privacidade. Detalhes e medidas em docs/briefs/personalidade.md. Descartados o carimbo e as marcas literais de gráfica. Em aberto: o ícone, com estudo próprio, e o que a Oficina herda.
-
 - Casca desenhada pelo app, com identidade própria dentro do universo do Mac, no caminho do BFO e do Uai, no lugar do material do sistema (Gui, 07/12, ao ver a primeira versão da interface no PR 9). Barra lateral, linha do topo, painel de Ferramentas e cápsulas seguem as cores do artboard; os menus continuam do sistema. Texto dele: "gosto de ter cara de mac e da conexao, mas tanto o conceito quanto os outros apps nativos (bfo e uai, concietos do nó, o maré, usam identidade própria dentro do universo do mac. o conceito apresenta isso bem".
 
 ## Para depois (backlog)
