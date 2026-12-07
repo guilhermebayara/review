@@ -11,6 +11,7 @@ O que foi decidido e não está no "a construir" do painel. Item grande ganha br
 - Escopo além das 13 ferramentas do conceito (Gui, depois de comparar com PDF Expert, UPDF, PDFgear, Acrobat e Pré-Visualização): leitor com anotação básica, lote e automação, privacidade automática com opção de desligar. Os três estão no "a construir".
 - Editar o texto que já existe no PDF continua fora, como no conceito.
 - O Review pede macOS 27 no mínimo, a versão do Mac do Gui (Gui). A fundação tinha herdado 26 do molde do BFO.
+- Personalidade visual do Review: prova gráfica, a mesa do revisor, em versão não literal, sobre a base A "Documento no centro", nos padrões do macOS 27 e com interface própria (Gui, artefato https://claude.ai/artifact/Cjhgx19GhZw3PnUi5DQWHD, artboard "Prova gráfica · rodada 3, painéis"). Marinho como cor-chave, ciano de registro só em marcas, identidade e conclusão, âmbar só para privacidade. Detalhes e medidas em docs/briefs/personalidade.md. Descartados o carimbo e as marcas literais de gráfica. Em aberto: o ícone, com estudo próprio, e o que a Oficina herda.
 
 ## Para depois (backlog)
 
