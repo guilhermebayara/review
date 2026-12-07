@@ -63,6 +63,46 @@ final class MesaPDF: PDFView {
         }
     }
 
+    // MARK: - Ponto de leitura
+
+    /// Restauração pendente depois de uma mudança de tamanho, para juntar várias numa só.
+    private var restauracaoPendente: PDFDestination?
+
+    /// Quando a mesa muda de tamanho (Ferramentas ou barra lateral abrindo e fechando, janela
+    /// redimensionada), o PDFView refaz o zoom ajustado e perdia o lugar. O ponto do documento
+    /// que estava no alto da mesa continua no alto depois da mudança; o zoom pode mudar.
+    override func setFrameSize(_ novoTamanho: NSSize) {
+        guard posicionada, document != nil, novoTamanho != frame.size, frame.size.width > 0,
+              let ancora = restauracaoPendente ?? pontoDeLeitura() else {
+            super.setFrameSize(novoTamanho)
+            return
+        }
+        super.setFrameSize(novoTamanho)
+        if autoScales {
+            scaleFactor = scaleFactorForSizeToFit
+            autoScales = true
+        }
+        layoutDocumentView()
+        go(to: ancora)
+
+        // O PDFView ainda pode reajustar depois deste ciclo; a âncora volta mais uma vez no próximo.
+        guard restauracaoPendente == nil else { return }
+        restauracaoPendente = ancora
+        Task { @MainActor [weak self] in
+            guard let self, let destino = self.restauracaoPendente else { return }
+            self.restauracaoPendente = nil
+            self.go(to: destino)
+            self.marcas.needsDisplay = true
+        }
+    }
+
+    /// O ponto do documento no alto da mesa, como destino para voltar a ele.
+    private func pontoDeLeitura() -> PDFDestination? {
+        let alto = NSPoint(x: bounds.minX, y: isFlipped ? bounds.minY : bounds.maxY)
+        guard let pagina = page(for: alto, nearest: true) else { return nil }
+        return PDFDestination(page: pagina, at: convert(alto, to: pagina))
+    }
+
     /// Página 1, do topo, ajustada à janela.
     func irParaOComeco() {
         guard let primeira = document?.page(at: 0) else { return }
