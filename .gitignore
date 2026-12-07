@@ -16,3 +16,6 @@ Review.xcodeproj/
 *.pem
 
 .DS_Store
+
+# Gerado pelo XcodeGen a partir do project.yml (info.properties).
+App/Info.plist

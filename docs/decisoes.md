@@ -10,6 +10,7 @@ O que foi decidido e não está no "a construir" do painel. Item grande ganha br
 - Casca de Mac: SwiftUI nativo, com PDFKit e motores locais, para o Review e para a Oficina (Gui, pelo brief docs/briefs/casca-mac.md). Do conceito vêm o escopo, a lógica do parser de intervalos, o desenho do diff e os casos de teste, reescritos em Swift.
 - Escopo além das 13 ferramentas do conceito (Gui, depois de comparar com PDF Expert, UPDF, PDFgear, Acrobat e Pré-Visualização): leitor com anotação básica, lote e automação, privacidade automática com opção de desligar. Os três estão no "a construir".
 - Editar o texto que já existe no PDF continua fora, como no conceito.
+- O Review pede macOS 27 no mínimo, a versão do Mac do Gui (Gui). A fundação tinha herdado 26 do molde do BFO.
 
 ## Para depois (backlog)
 
