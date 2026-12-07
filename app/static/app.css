@@ -1,0 +1,211 @@
+:root {
+  color-scheme: light;
+  --bg: #e7e7ec;
+  --sidebar: #dedee4;
+  --card: #ffffff;
+  --ink: #1d1d1f;
+  --muted: #3f3f46;
+  --line: #c8c8d0;
+  --accent: #0a4f9c;
+  --accent-ink: #ffffff;
+  --ok-bg: #e5f6ea;
+  --ok-ink: #0d4f2b;
+  --err-bg: #fde8e8;
+  --err-ink: #7f1d1d;
+  --focus: #0a4f9c;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.45;
+}
+
+.skip {
+  position: absolute;
+  left: 0.5rem;
+  top: -3rem;
+  background: var(--card);
+  padding: 0.4rem 0.7rem;
+}
+
+.skip:focus { top: 0.5rem; }
+
+.app {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  min-height: 100vh;
+}
+
+.sidebar {
+  background: var(--sidebar);
+  padding: 1.1rem 0.9rem 1.4rem;
+  border-right: 1px solid var(--line);
+}
+
+.sidebar h1 {
+  font-size: 1.35rem;
+  margin: 0 0 0.2rem;
+}
+
+.privacy {
+  color: var(--muted);
+  font-size: 0.92rem;
+  margin: 0 0 1rem;
+}
+
+nav { display: flex; flex-direction: column; gap: 0.25rem; }
+
+nav button, .cards button, form button, .button {
+  font: inherit;
+  text-align: left;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink);
+  border-radius: 8px;
+  padding: 0.45rem 0.6rem;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+}
+
+nav button[aria-current="true"] { background: var(--card); border-color: var(--line); }
+
+.workspace { padding: 1.3rem 1.4rem 2rem; max-width: 980px; }
+
+h2 { margin: 0 0 0.4rem; font-size: 1.5rem; }
+
+.lede, .fine, .hint { color: var(--muted); }
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.8rem;
+  margin: 1rem 0 1.4rem;
+}
+
+.cards button {
+  background: var(--card);
+  border: 1px solid var(--line);
+  min-height: 7.5rem;
+  text-align: left;
+}
+
+.cards strong { display: block; font-size: 1.05rem; margin-bottom: 0.3rem; }
+
+form, .stack, .pages, .previews { margin-top: 0.8rem; }
+
+label { display: block; margin: 0.7rem 0; font-weight: 600; }
+
+input[type="text"], input[type="password"], input[type="number"], textarea, select {
+  display: block;
+  width: min(100%, 34rem);
+  margin-top: 0.3rem;
+  font: inherit;
+  padding: 0.45rem 0.55rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+  font-weight: 400;
+}
+
+textarea { min-height: 9rem; }
+
+.drop {
+  border: 1.5px dashed var(--line);
+  border-radius: 12px;
+  padding: 0.9rem;
+  background: var(--card);
+  font-weight: 400;
+}
+
+.drop.drag { border-color: var(--accent); background: #f3f7fc; }
+
+fieldset {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  margin: 0.8rem 0;
+}
+
+form button, .button, .row button {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+  font-weight: 600;
+  margin: 0.2rem 0.35rem 0.2rem 0;
+}
+
+.row button:last-child, button.danger {
+  background: var(--card);
+  color: var(--err-ink);
+  border-color: var(--line);
+}
+
+.stack, .pages, .previews { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.7rem; }
+
+.card, .page-card, .preview-page {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0.7rem;
+  width: min(100%, 280px);
+}
+
+.preview-page { position: relative; width: 300px; }
+
+.preview-page canvas {
+  position: absolute;
+  left: 0.7rem;
+  top: 0.7rem;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+#sign-pad {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: white;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+img { max-width: 100%; height: auto; background: white; }
+
+.banner { border-radius: 12px; padding: 0.8rem 1rem; margin: 0.8rem 0; }
+.banner.ok { background: var(--ok-bg); color: var(--ok-ink); }
+.banner.err { background: var(--err-bg); color: var(--err-ink); }
+
+.file-facts { padding-left: 1.1rem; }
+
+.name { font-weight: 650; }
+
+pre.diff {
+  white-space: pre-wrap;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.6rem;
+  overflow: auto;
+}
+
+.busy {
+  opacity: 0;
+  margin: 0;
+}
+
+.htmx-request.busy, .htmx-request .busy { opacity: 1; }
+
+button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+@media (max-width: 800px) {
+  .app { grid-template-columns: 1fr; }
+  nav { flex-direction: row; flex-wrap: wrap; }
+}

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Review</title>
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <a class="skip" href="#workspace">Skip to tools</a>
+  <div class="app">
+    <aside class="sidebar">
+      <h1>Review</h1>
+      <p class="privacy">Files stay on this computer. Review does not upload documents or collect usage data.</p>
+      <nav aria-label="Tools">
+        <button type="button" data-tool="home" aria-current="true">Home</button>
+        <button type="button" data-tool="merge">Merge</button>
+        <button type="button" data-tool="split">Split</button>
+        <button type="button" data-tool="reorder">Reorder</button>
+        <button type="button" data-tool="compress">Compress</button>
+        <button type="button" data-tool="markdown">Markdown to PDF</button>
+        <button type="button" data-tool="mark">Mark pages</button>
+        <button type="button" data-tool="redact">Redact</button>
+        <button type="button" data-tool="compare">Compare</button>
+        <button type="button" data-tool="forms">Forms and signature</button>
+        <button type="button" data-tool="security">Passwords and metadata</button>
+        <button type="button" data-tool="ocr">OCR</button>
+        <button type="button" data-tool="office">Office</button>
+      </nav>
+      <p><button type="button" id="clear-session">Clear session</button></p>
+    </aside>
+    <main id="workspace" class="workspace">
+      <p id="busy" class="busy htmx-indicator" role="status">Working. The page stays usable.</p>
+      <div id="result" aria-live="polite"></div>
+
+      <section id="home">
+        <h2>Home</h2>
+        <p class="lede">A free local PDF utility. Every save is a new file. Originals are not overwritten.</p>
+        <div class="cards">
+          <button type="button" data-tool="merge"><strong>Merge</strong> Combine PDFs. Change the order, then save a new file.</button>
+          <button type="button" data-tool="split"><strong>Split</strong> Keep pages or ranges such as 1-3, 6, 8-10.</button>
+          <button type="button" data-tool="reorder"><strong>Reorder</strong> Move, rotate, and remove pages from previews.</button>
+          <button type="button" data-tool="compress"><strong>Compress</strong> Screen, Ebook, or Printer. Sizes are shown either way.</button>
+          <button type="button" data-tool="markdown"><strong>Markdown to PDF</strong> Convert a .md file or pasted Markdown.</button>
+          <button type="button" data-tool="mark"><strong>Mark pages</strong> Add text, a stamp, a watermark, or page numbers.</button>
+          <button type="button" data-tool="redact"><strong>Redact</strong> Remove a phrase or a drawn box, then check that it is gone.</button>
+          <button type="button" data-tool="compare"><strong>Compare</strong> Text differences and changed pixels between two PDFs.</button>
+          <button type="button" data-tool="forms"><strong>Forms and signature</strong> Fill fields and place an image or drawing.</button>
+          <button type="button" data-tool="security"><strong>Passwords and metadata</strong> Add or remove an open password, or clear document info.</button>
+          <button type="button" data-tool="ocr"><strong>OCR</strong> Make a scanned PDF searchable, if Tesseract is installed.</button>
+          <button type="button" data-tool="office"><strong>Office</strong> Convert Office files and PDFs with LibreOffice, if it is installed.</button>
+        </div>
+      </section>
+
+      <section id="merge" hidden>
+        <h2>Merge</h2>
+        <p>Drop PDFs or choose them. Move files up or down, remove any you do not want, then save a new PDF.</p>
+        <form hx-post="/merge/preview" hx-target="#merge-panel" hx-encoding="multipart/form-data" hx-indicator="#busy">
+          <label class="drop">Drop PDFs here or choose files
+            <input type="file" name="files" accept="application/pdf,.pdf" multiple required>
+          </label>
+          <div class="file-facts"></div>
+          <label>Password, if a PDF has one<input type="password" name="password" autocomplete="off"></label>
+          <button type="submit">Load PDFs</button>
+        </form>
+        <div id="merge-panel"></div>
+      </section>
+
+      <section id="split" hidden>
+        <h2>Split</h2>
+        <p>Selected pages are saved together, in the order you type them.</p>
+        <form hx-post="/split" hx-target="#result" hx-encoding="multipart/form-data" hx-indicator="#busy">
+          <label class="drop">Drop a PDF here or choose a file
+            <input type="file" name="file" accept="application/pdf,.pdf" required>
+          </label>
+          <div class="file-facts"></div>
+          <label>Pages or ranges<input name="ranges" type="text" placeholder="1-3, 6, 8-10" required></label>
+          <label>Password, if the PDF has one<input type="password" name="password" autocomplete="off"></label>
+          <button type="submit">Save selected pages</button>
+        </form>
+      </section>
+
+      <section id="reorder" hidden>
+        <h2>Reorder</h2>
+        <p>Previews let you move, rotate, and remove pages. Export writes a new PDF.</p>
+        <form hx-post="/reorder/preview" hx-target="#reorder-panel" hx-encoding="multipart/form-data" hx-indicator="#busy">
+          <label class="drop">Drop a PDF here or choose a file
+            <input type="file" name="file" accept="application/pdf,.pdf" required>
+          </label>
+          <div class="file-facts"></div>
+          <label>Password, if the PDF has one<input type="password" name="password" autocomplete="off"></label>
+          <button type="submit">Show pages</button>
+        </form>
+        <div id="reorder-panel"></div>
+      </section>
+
+      <section id="compress" hidden>
+        <h2>Compress</h2>
+        <p>Screen, Ebook, and Printer are Ghostscript presets. Screen keeps less image detail. Printer keeps more. A smaller file is not guaranteed. Review shows the original size and the new size.</p>
+        <form hx-post="/compress" hx-target="#result" hx-encoding="multipart/form-data" hx-indicator="#busy">
+          <label class="drop">Drop a PDF here or choose a file
+            <input type="file" name="file" accept="application/pdf,.pdf" required>
+          </label>
+          <div class="file-facts"></div>
+          <fieldset>
+            <legend>Preset</legend>
+            <label><input type="radio" name="preset" value="screen"> Screen</label>
+            <label><input type="radio" name="preset" value="ebook" checked> Ebook</label>
+            <label><input type="radio" name="preset" value="printer"> Printer</label>
+          </fieldset>
+          <label>Password, if the PDF has one<input type="password" name="password" autocomplete="off"></label>
+          <button type="submit">Save compressed copy</button>
+        </form>
+        <p class="fine">Needs Ghostscript. macOS: brew install ghostscript. Debian/Ubuntu: sudo apt install ghostscript.</p>
+      </section>
+
+      <section id="markdown" hidden>
+        <h2>Markdown to PDF</h2>
+        <p>Supported: headings, paragraphs, lists, links, fenced code, bold, and italic. Not supported: images (alt text is kept), tables as grids, footnotes, and raw HTML. http and https links are written out and, when placement succeeds, made clickable. The Markdown file is never overwritten.</p>
+        <form hx-post="/markdown" hx-target="#result" hx-encoding="multipart/form-data" hx-indicator="#busy">
+          <label class="drop">Drop a Markdown file or choose one
+            <input type="file" name="file" accept=".md,.markdown,.txt,text/markdown,text/plain">
+          </label>
+          <label>Or paste Markdown<textarea name="source" placeholder="# Title"></textarea></label>
+          <p class="fine">If the box has text, that text is used. Otherwise the file is used.</p>
+          <button type="submit">Save PDF</button>
+        </form>
+      </section>
+
+      <section id="mark" hidden>
+        <h2>Mark pages</h2>
+        <p>Add text, a corner stamp, a diagonal watermark, or page numbers. Leave pages blank to mark every page. Page numbers can use {n}.</p>
+        <form hx-post="/mark" hx-target="#result" hx-encoding="multipart/form-data" hx-indicator="#busy">
+          <label class="drop">Drop a PDF here or choose a file
+            <input type="file" name="file" accept="application/pdf,.pdf" required>
+          </label>
+          <div class="file-facts"></div>
+          <label>What to add
+            <select name="mode">
+              <option value="text">Text</option>
+              <option value="stamp">Stamp</option>
+              <option value="watermark">Watermark</option>
+              <option value="numbers">Page numbers</option>
+            </select>
+          </label>
+          <label>Text<input name="text" type="text" value="Draft"></label>
+          <label>Pages or ranges, or blank for all<input name="ranges" type="text" placeholder="1-3, 6"></label>
+          <label>Password, if the PDF has one<input type="password" name="password" autocomplete="off"></label>
+          <button type="submit">Save marked PDF</button>
+        </form>
+      </section>
+
+      <section id="redact" hidden>
+        <h2>Redact</h2>
+        <p>Search for a phrase, draw boxes, or type box positions. Review removes the underlying text and refuses the file if a phrase you named is still present.</p>
+        <form hx-post="/redact/preview" hx-target="#redact-panel" hx-encoding="multipart/form-data" hx-indicator="#busy">
+          <label class="drop">Drop a PDF here or choose a file
+            <input type="file" name="file" accept="application/pdf,.pdf" required>
+          </label>
+          <div class="file-facts"></div>
+          <label>Password, if the PDF has one<input type="password" name="password" autocomplete="off"></label>
+          <button type="submit">Show pages</button>
+        </form>
+        <div id="redact-panel"></div>
+      </section>
+
+      <section id="compare" hidden>
+        <h2>Compare</h2>
+        <p>Per-page text diff, plus a preview with changed pixels in red. Neither file is changed.</p>
+        <form hx-post="/compare" hx-target="#result" hx-encoding="multipart/form-data" hx-indicator="#busy">
+          <label class="drop">First PDF<input type="file" name="first" accept="application/pdf,.pdf" required></label>
+          <label>Password for the first PDF<input type="password" name="password_first" autocomplete="off"></label>
+          <label class="drop">Second PDF<input type="file" name="second" accept="application/pdf,.pdf" required></label>
+          <label>Password for the second PDF<input type="password" name="password_second" autocomplete="off"></label>
+          <button type="submit">Compare</button>
+        </form>
+      </section>
+
+      <section id="forms" hidden>
+        <h2>Forms and signature</h2>
+        <p>Fill AcroForm fields, or place a PNG, JPEG, or a drawing. This does not send a signature request.</p>
+        <form hx-post="/forms/preview" hx-target="#forms-panel" hx-encoding="multipart/form-data" hx-indicator="#busy">
+          <label class="drop">Drop a PDF here or choose a file
+            <input type="file" name="file" accept="application/pdf,.pdf" required>
+          </label>
+          <div class="file-facts"></div>
+          <label>Password, if the PDF has one<input type="password" name="password" autocomplete="off"></label>
+          <button type="submit">Read form</button>
+        </form>
+        <div id="forms-panel"></div>
+      </section>
+
+      <section id="security" hidden>
+        <h2>Passwords and metadata</h2>
+        <p>Add or remove an open password, or clear document info. The original file is not changed. Review cannot remove a password it cannot open.</p>
+        <form hx-post="/password" hx-target="#result" hx-encoding="multipart/form-data" hx-indicator="#busy">
+          <label class="drop">Drop a PDF here or choose a file
+            <input type="file" name="file" accept="application/pdf,.pdf" required>
+          </label>
+          <fieldset>
+            <legend>Password</legend>
+            <label><input type="radio" name="mode" value="add" checked> Add a password</label>
+            <label><input type="radio" name="mode" value="remove"> Remove the open password</label>
+          </fieldset>
+          <label>Current password<input type="password" name="current" autocomplete="off"></label>
+          <label>New password<input type="password" name="user_password" autocomplete="new-password"></label>
+          <label>Owner password, if it should differ<input type="password" name="owner_password" autocomplete="new-password"></label>
+          <button type="submit">Save password change</button>
+        </form>
+        <form hx-post="/metadata" hx-target="#result" hx-encoding="multipart/form-data" hx-indicator="#busy">
+          <label class="drop">PDF whose document info should be cleared
+            <input type="file" name="file" accept="application/pdf,.pdf" required>
+          </label>
+          <label>Password, if the PDF has one<input type="password" name="password" autocomplete="off"></label>
+          <button type="submit">Save copy without document info</button>
+        </form>
+      </section>
+
+      <section id="ocr" hidden>
+        <h2>OCR</h2>
+        <p>Makes a searchable PDF with ocrmypdf. Pages that already have text are left as they are. Quality depends on the scan and the language data.</p>
+        <form hx-post="/ocr" hx-target="#result" hx-encoding="multipart/form-data" hx-indicator="#busy">
+          <label class="drop">Drop a PDF here or choose a file
+            <input type="file" name="file" accept="application/pdf,.pdf" required>
+          </label>
+          <div class="file-facts"></div>
+          <label>Tesseract language code<input name="language" type="text" value="eng"></label>
+          <label>Password, if the PDF has one<input type="password" name="password" autocomplete="off"></label>
+          <button type="submit">Save searchable PDF</button>
+        </form>
+        <p class="fine">macOS: brew install ocrmypdf tesseract tesseract-lang ghostscript. Debian/Ubuntu: sudo apt install ocrmypdf tesseract-ocr tesseract-ocr-eng ghostscript.</p>
+      </section>
+
+      <section id="office" hidden>
+        <h2>Office</h2>
+        <p>Converts with headless LibreOffice. Layout may change. PDF to Word is a reconstruction, not a perfect copy.</p>
+        <form hx-post="/office" hx-target="#result" hx-encoding="multipart/form-data" hx-indicator="#busy">
+          <label class="drop">Drop a document here or choose a file
+            <input type="file" name="file" accept=".doc,.docx,.odt,.rtf,.ppt,.pptx,.odp,.xls,.xlsx,.ods,.txt,.pdf" required>
+          </label>
+          <fieldset>
+            <legend>Convert to</legend>
+            <label><input type="radio" name="target" value="pdf" checked> PDF</label>
+            <label><input type="radio" name="target" value="docx"> Word (.docx)</label>
+          </fieldset>
+          <button type="submit">Convert</button>
+        </form>
+        <p class="fine">macOS: brew install --cask libreoffice. Debian/Ubuntu: sudo apt install libreoffice-writer.</p>
+      </section>
+    </main>
+  </div>
+  <script src="/static/htmx.min.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>
