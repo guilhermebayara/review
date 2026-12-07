@@ -1,7 +1,7 @@
 # Painel: Review
 
 Quem escreve aqui é o coordenador do Review. Regras em CLAUDE.md.
-Atualizado: 07/12/2026, 14h45 (casca de Mac escolhida).
+Atualizado: 07/12/2026, 17h20 (escopo ampliado).
 
 ## Situação
 
@@ -15,6 +15,7 @@ Atualizado: 07/12/2026, 14h45 (casca de Mac escolhida).
 - Local, sem conta e sem envio de documento para fora.
 - Review antes da Oficina; estrutura nova no review, trazendo do conceito só o que servir; interface nova vinda do projeto de chats (07/12, docs/decisoes.md).
 - Casca de Mac: SwiftUI nativo, comum com a Oficina (07/12, docs/briefs/casca-mac.md).
+- Escopo ampliado além das 13 ferramentas: leitor com anotação, lote e automação, privacidade automática (07/12, docs/decisoes.md).
 
 ## Pendências do Gui
 
@@ -24,5 +25,8 @@ Atualizado: 07/12/2026, 14h45 (casca de Mac escolhida).
 ## A construir
 
 1. Fundação: projeto SwiftUI, com o que servir do conceito e os testes.
-2. Recorte da primeira versão: quais das 13 ferramentas entram primeiro.
+2. Recorte da primeira versão: quais das 13 ferramentas entram primeiro. Somam-se itens pequenos: inserir página em branco, extrair páginas, sumário e marcadores, texto e imagem por cima da página, digitalizar pelo iPhone com a Câmera de Continuidade.
 3. Tarja de verdade e senha: brief próprio e revisão de outra família.
+4. Leitor com anotação básica: abrir e ler o PDF, destacar, nota, desenho e comentário, pelo PDFKit.
+5. Lote e automação: fluxos encadeados (por exemplo OCR, comprimir e tirar metadados), lote por pasta, Atalhos da Apple e Ações Rápidas no Finder.
+6. Privacidade automática, com opção de desligar: tarja de dado pessoal brasileiro (CPF, CNPJ, e-mail, telefone) e limpeza do conteúdo escondido (anexos, JavaScript, camadas ocultas). Entra na revisão de outra família junto com a tarja.
