@@ -30,17 +30,19 @@ final class MesaPDF: PDFView {
         central.addObserver(self, selector: #selector(paginaMudou), name: .PDFViewPageChanged, object: self)
         central.addObserver(self, selector: #selector(escalaMudou), name: .PDFViewScaleChanged, object: self)
         central.addObserver(self, selector: #selector(redesenharMarcas), name: .PDFViewVisiblePagesChanged, object: self)
+        central.addObserver(self, selector: #selector(documentoMudou), name: .PDFViewDocumentChanged, object: self)
     }
 
     @available(*, unavailable)
     required init?(coder: NSCoder) { fatalError("MesaPDF só nasce em código") }
 
-    override var document: PDFDocument? {
-        didSet {
-            posicionada = false
-            needsLayout = true
-            observarRolagem()
-        }
+    // Sem override de `document`: o PDFKit lê essa propriedade fora da thread principal (na
+    // detecção de campos de formulário), e um override numa view do main actor derruba o app.
+    // A troca de documento chega pelo aviso PDFViewDocumentChanged.
+    @objc private func documentoMudou() {
+        posicionada = false
+        needsLayout = true
+        observarRolagem()
     }
 
     override func layout() {
