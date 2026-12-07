@@ -6,7 +6,12 @@ App de Mac para tarefas com PDF, em português e local. SwiftUI nativo, com PDFK
 
 ```
 App/               o app (SwiftUI), gerado pelo XcodeGen a partir do project.yml
-Fontes/Regras      funções puras, só a biblioteca padrão: o intervalo de páginas
+  Janela/          janela do documento, miniaturas e painel de Ferramentas
+  Leitor/          o PDF aberto, a mesa (PDFView com as marcas da prova) e a ficha
+  Visual/          cores, mira, cantoneiras e selo "Conferido" (docs/briefs/personalidade.md)
+  Recursos/        catálogo de recursos, com o marinho como cor de destaque
+Fontes/Regras      funções puras, só a biblioteca padrão: intervalo de páginas, textos da ficha,
+                   numeração em mono e catálogo das ferramentas
 Testes/RegrasTestes  testes do módulo Regras, em Swift Testing
 Package.swift      os módulos, de que o app depende
 project.yml        o projeto do Xcode, pelo XcodeGen
