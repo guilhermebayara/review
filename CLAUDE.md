@@ -11,8 +11,8 @@ Review e Oficina são apps separados com base comum: casca de Mac, adaptador de 
 ## De onde parte
 
 - Conceito em guilhermebayara/review-concepts (local em ~/Developer/review-concepts): bancada web em Vite e React com 13 ferramentas em 4 categorias, motores em pdf-lib e pdfjs-dist, adaptadores de arquivo e de motor nativo separados da interface. O README de lá descreve cada ferramenta e o motor alvo no Mac.
-- Este repo (local em ~/Developer/review) é o oficial e começa vazio. Se ele parte do conceito ou começa do zero é a primeira pergunta do coordenador ao Gui (sugestão: partir do conceito).
-- A casca de Mac ainda não foi escolhida.
+- Este repo (local em ~/Developer/review) é o oficial, com estrutura nova. Do conceito vêm só o escopo, a lógica e os casos de teste, reescritos em Swift (docs/decisoes.md, 07/12).
+- Casca de Mac: SwiftUI nativo, comum com a Oficina (docs/briefs/casca-mac.md). O código segue o molde do BFO: módulos no Package.swift, app pelo XcodeGen (README.md).
 
 ## Fluxo
 
