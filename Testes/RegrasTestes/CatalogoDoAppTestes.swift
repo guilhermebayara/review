@@ -18,6 +18,11 @@ private func lerCatalogo() throws -> [String: String] {
         let localizacoes = entrada?["localizations"] as? [String: Any]
         let ingles = (localizacoes?["en"] as? [String: Any])?["stringUnit"] as? [String: Any]
         #expect(ingles?["state"] as? String == "translated", "\(chave) sem inglês pronto")
+        // Sem o português explícito, o Xcode não gera pt-BR.lproj e o app abre em inglês mesmo
+        // num Mac em português, porque a região de desenvolvimento é inglês (PR 10, conferido no Mac).
+        let portugues = (localizacoes?["pt-BR"] as? [String: Any])?["stringUnit"] as? [String: Any]
+        #expect(portugues?["state"] as? String == "translated", "\(chave) sem pt-BR explícito")
+        #expect(portugues?["value"] as? String == chave, "\(chave) com pt-BR diferente da chave")
         resultado[chave] = ingles?["value"] as? String ?? ""
     }
     return resultado

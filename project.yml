@@ -49,6 +49,22 @@ targets:
             CFBundleTypeRole: Viewer
             LSHandlerRank: Alternate
             LSItemContentTypes: [com.adobe.pdf]
+    # Os dois idiomas precisam sair no app: sem pt-BR.lproj, o sistema abre em inglês mesmo num
+    # Mac em português (PR 10). O build falha se faltar um deles.
+    postBuildScripts:
+      - name: Conferir idiomas
+        basedOnDependencyAnalysis: false
+        inputFiles:
+          - $(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/en.lproj/Localizable.strings
+          - $(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/pt-BR.lproj/Localizable.strings
+        script: |
+          for idioma in en pt-BR; do
+            arquivo="$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/$idioma.lproj/Localizable.strings"
+            if [ ! -s "$arquivo" ]; then
+              echo "error: o app saiu sem $idioma.lproj/Localizable.strings"
+              exit 1
+            fi
+          done
     settings:
       base:
         GENERATE_INFOPLIST_FILE: NO
