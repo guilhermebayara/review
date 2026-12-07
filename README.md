@@ -1,1 +1,35 @@
-# review
+# Review
+
+App de Mac para tarefas com PDF, em português e local. SwiftUI nativo, com PDFKit e motores locais (docs/briefs/casca-mac.md).
+
+## Onde fica cada coisa
+
+```
+App/               o app (SwiftUI), gerado pelo XcodeGen a partir do project.yml
+Fontes/Regras      funções puras, só a biblioteca padrão: o intervalo de páginas
+Testes/RegrasTestes  testes do módulo Regras, em Swift Testing
+Package.swift      os módulos, de que o app depende
+project.yml        o projeto do Xcode, pelo XcodeGen
+```
+
+O intervalo de páginas ("1-3, 6, 8-10") é a reescrita em Swift do rangeParser.ts do conceito (guilhermebayara/review-concepts), com as mesmas mensagens. Os casos de teste do conceito estão em Testes/RegrasTestes, junto com os cantos que lá faltavam.
+
+## Compilar e testar
+
+Precisa do Xcode e do XcodeGen (`brew install xcodegen`). O projeto do Xcode é gerado e não vai para o Git.
+
+```bash
+xcodegen generate
+```
+
+```bash
+xcodebuild -project Review.xcodeproj -scheme Review -configuration Debug -derivedDataPath build build
+```
+
+O Review Debug sai em `build/Build/Products/Debug/Review Debug.app`.
+
+Testes dos módulos, pelo pacote, sem compilar o app (rodam também no Linux):
+
+```bash
+swift test --scratch-path build/pacote
+```

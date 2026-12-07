@@ -1,0 +1,59 @@
+name: Review
+options:
+  developmentLanguage: pt-BR
+  bundleIdPrefix: br.gui
+  deploymentTarget:
+    macOS: '26.0'
+settings:
+  base:
+    SWIFT_VERSION: '6.0'
+    CODE_SIGN_IDENTITY: '-'
+    CODE_SIGN_STYLE: Manual
+    ENABLE_HARDENED_RUNTIME: YES
+    MARKETING_VERSION: '0.1'
+    CURRENT_PROJECT_VERSION: '1'
+  # Dois apps do mesmo código, como no BFO e no Uai: Release é o Review de uso e Debug é a
+  # homologação (Review Debug), lado a lado no mesmo Mac.
+  configs:
+    Debug:
+      PRODUCT_BUNDLE_IDENTIFIER: br.gui.Review.debug
+    Release:
+      PRODUCT_BUNDLE_IDENTIFIER: br.gui.Review
+packages:
+  # Os módulos (Package.swift, na raiz do repositório).
+  ReviewModulos:
+    path: .
+targets:
+  Review:
+    type: application
+    platform: macOS
+    sources: [App]
+    dependencies:
+      - package: ReviewModulos
+        products: [Regras]
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: $(PRODUCT_NAME)
+        CFBundleName: $(PRODUCT_NAME)
+        CFBundleDevelopmentRegion: pt-BR
+        CFBundleLocalizations: [pt-BR]
+        LSApplicationCategoryType: public.app-category.productivity
+        LSMinimumSystemVersion: $(MACOSX_DEPLOYMENT_TARGET)
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: NO
+      configs:
+        Debug:
+          PRODUCT_NAME: Review Debug
+        Release:
+          PRODUCT_NAME: Review
+schemes:
+  Review:
+    build:
+      targets:
+        Review: all
+    run:
+      config: Debug
+    archive:
+      config: Release
