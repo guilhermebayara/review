@@ -1,28 +1,27 @@
 # Painel: Review
 
 Quem escreve aqui é o coordenador do Review. Regras em CLAUDE.md.
-Atualizado: 07/12/2026, 17h (entrada na gestão).
+Atualizado: 07/12/2026, 14h30 (planejamento inicial).
 
 ## Situação
 
-- Entrou como produto em 07/12 (código REV no projetos.md do gestao). Antes era exploração fora do fluxo.
+- Entrou como produto em 07/12 (código REV no projetos.md do gestao).
 - Repo oficial vazio. Conceito em guilhermebayara/review-concepts, feito no Antigravity em 06/12.
-- Coordenador próprio desde 07/12.
+- Avaliação do conceito (07/12): os motores de organizar e editar em pdf-lib, o parser de intervalos e o diff funcionam, com 15 testes passando. A tarja é só visual, senha, OCR e Office são simulados, e o projeto traz restos do AI Studio (Gemini e Express).
 
 ## Decisões que pesam agora
 
 - Só PDF. Review e Oficina são apps separados com base comum (casca de Mac, adaptador de arquivos, visual); juntar só com o Gui (07/12).
-- Local, sem conta e sem envio de documento para fora (README do conceito).
-
-## Primeiras perguntas ao Gui
-
-1. Ordem entre Review e Oficina. Sugestão: Review primeiro.
-2. O oficial parte do review-concepts ou começa do zero? Sugestão: partir do conceito.
+- Local, sem conta e sem envio de documento para fora.
+- Review antes da Oficina; estrutura nova no review, trazendo do conceito só o que servir; interface nova vinda do projeto de chats (07/12, docs/decisoes.md).
 
 ## Pendências do Gui
 
-- Responder as duas perguntas acima.
+- Escolher a casca de Mac pelo brief docs/briefs/casca-mac.md (sugestão: SwiftUI nativo).
+- Trazer do projeto de chats o conceito visual do Review, quando a casca estiver escolhida.
 
 ## A construir
 
-Depois das respostas: escolher a casca de Mac (comum com a Oficina) e o que do conceito entra na primeira versão.
+1. Fundação: projeto na casca escolhida, com o que servir do conceito e os testes.
+2. Recorte da primeira versão: quais das 13 ferramentas entram primeiro.
+3. Tarja de verdade e senha: brief próprio e revisão de outra família.
