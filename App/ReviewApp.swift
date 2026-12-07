@@ -1,15 +1,18 @@
-import Regras
 import SwiftUI
 
-// A casca mínima, só para o app compilar e abrir uma janela. A interface vem do conceito visual
-// que o Gui traz do projeto de chats (docs/decisoes.md, 07/12).
+// O Review abre PDFs como documentos do Mac: Abrir, Recentes, arrastar para o ícone e Abrir com
+// funcionam pelo sistema. Neste primeiro corte só lê; as ferramentas vêm depois.
 @main
 struct ReviewApp: App {
     var body: some Scene {
-        WindowGroup {
-            Text("Review")
-                .font(.title)
-                .frame(minWidth: 480, minHeight: 320)
+        DocumentGroup(viewing: DocumentoPDF.self) { arquivo in
+            JanelaDoDocumento(documento: arquivo.document, arquivo: arquivo.fileURL)
         }
+        // A casca é do app, como no BFO: sem barra de título desenhada, com os três botões da
+        // janela sobre a linha do topo (MolduraDaJanela).
+        .windowStyle(.hiddenTitleBar)
+        .defaultSize(width: 1360, height: 860)
+        .windowResizability(.contentMinSize)
+        .commands { ComandosDoReview() }
     }
 }

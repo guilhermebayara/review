@@ -1,0 +1,65 @@
+import SwiftUI
+
+/// Menus do Review. As marcas da prova e o zoom ficam no menu Visualizar, com os atalhos de
+/// sempre do Mac; ⌘K leva à busca de ferramentas.
+struct ComandosDoReview: Commands {
+    @AppStorage(Preferencias.marcas) private var marcas = true
+    @FocusedValue(ModeloDoLeitor.self) private var leitor
+
+    var body: some Commands {
+        // O item padrão do painel lateral (InspectorCommands) saía com tradução misturada do
+        // sistema ("Inspetor de Show"). O Review usa o próprio, com o nome do painel.
+        CommandGroup(after: .toolbar) {
+            Button(leitor?.barraVisivel == false ? "Mostrar Barra Lateral" : "Ocultar Barra Lateral") {
+                leitor?.barraVisivel.toggle()
+            }
+            .keyboardShortcut("s", modifiers: [.control, .command])
+            .disabled(leitor == nil)
+
+            Button(leitor?.ferramentasVisiveis == false ? "Mostrar Ferramentas" : "Ocultar Ferramentas") {
+                leitor?.ferramentasVisiveis.toggle()
+            }
+            .keyboardShortcut("i", modifiers: [.control, .command])
+            .disabled(leitor == nil)
+
+            Toggle("Marcas da prova", isOn: $marcas)
+                .keyboardShortcut("m", modifiers: [.option, .command])
+
+            Divider()
+
+            Button("Tamanho real") { leitor?.tamanhoReal() }
+                .keyboardShortcut("0")
+                .disabled(leitor?.documento == nil)
+            Button("Aumentar zoom") { leitor?.aumentarZoom() }
+                .keyboardShortcut("+")
+                .disabled(leitor?.documento == nil)
+            Button("Diminuir zoom") { leitor?.diminuirZoom() }
+                .keyboardShortcut("-")
+                .disabled(leitor?.documento == nil)
+            Button("Ajustar à janela") { leitor?.ajustarAJanela() }
+                .keyboardShortcut("9")
+                .disabled(leitor?.documento == nil)
+
+            Divider()
+
+            Button("Buscar ferramenta") { leitor?.pedirBusca() }
+                .keyboardShortcut("k")
+                .disabled(leitor == nil)
+        }
+
+        #if DEBUG
+        // Só no Review Debug: as ferramentas ainda não existem, então o selo aparece por aqui
+        // para ver o momento de conclusão na homologação.
+        CommandMenu("Homologação") {
+            Button("Mostrar selo Conferido") {
+                leitor?.mostrar(Selo(titulo: .conferido, detalhe: "Numeração em 11 páginas · ⌘Z desfaz"))
+            }
+            .disabled(leitor == nil)
+            Button("Mostrar selo de lote") {
+                leitor?.mostrar(Selo(titulo: .lote(feitos: 48, total: 48), detalhe: "115 MB viraram 29 MB · em Prontos"))
+            }
+            .disabled(leitor == nil)
+        }
+        #endif
+    }
+}

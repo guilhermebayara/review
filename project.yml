@@ -40,9 +40,17 @@ targets:
         CFBundleLocalizations: [pt-BR]
         LSApplicationCategoryType: public.app-category.productivity
         LSMinimumSystemVersion: $(MACOSX_DEPLOYMENT_TARGET)
+        # Abre PDF como visualizador, sem tomar o lugar do app padrão da pessoa.
+        CFBundleDocumentTypes:
+          - CFBundleTypeName: PDF
+            CFBundleTypeRole: Viewer
+            LSHandlerRank: Alternate
+            LSItemContentTypes: [com.adobe.pdf]
     settings:
       base:
         GENERATE_INFOPLIST_FILE: NO
+        # Marinho preenchido como cor de destaque (App/Recursos/Assets.xcassets).
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
       configs:
         Debug:
           PRODUCT_NAME: Review Debug
