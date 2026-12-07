@@ -3,7 +3,7 @@
 Escrito em 07/12/2026 pelo coordenador do Review, a partir da decisão do Gui no projeto de chats. Serve a quem mexer no ícone do app ou no glifo da barra de menus.
 
 - Artefato: https://claude.ai/artifact/BGHCZPPaMUuDCRYigekDex#artboard-Lente (as rodadas descartadas ficam no mesmo canvas, à esquerda, para consulta)
-- Ícone montado: App/AppIcon.icon (pacote do Icon Composer, icon.json e Assets/ com as camadas SVG)
+- Ícone montado: App/AppIcon.icon (pacote do Icon Composer, icon.json e Assets/ com as camadas SVG) e App/AppIconDebug.icon, a variante do Review Debug
 - Referência: docs/icone/referencia_1024.png (render de 1024 px) e docs/icone/fundo.svg (o degradê da chapa, só referência)
 - Glifo: docs/icone/review.lente.svg (modelo de símbolo do SF Symbols)
 
@@ -46,7 +46,7 @@ As rodadas descartadas continuam no mesmo canvas, à esquerda, para consulta.
 - Fundo: degradê vertical, de cima para baixo, com a versão escura em fill-specializations, como no Uai.
 - Modo escuro das camadas: as SVG vêm com as cores do claro. As que mudam no escuro (1_linhas, 3_vidro, 5_linhas_ampliadas) ganham uma cor sólida por aparência na própria camada. O 4_azul_registro é o mesmo nos dois modos. O 0_escovado, o 6_brilho e o 7_aro não têm cor escura própria no artefato e ficam como estão.
 - Vidro: desligado nas camadas da Chapa e do Aro, ligado nas da Lente. Translucência de 20% só no grupo Lente. Especular ligado e sombra neutra nos três grupos.
-- project.yml aponta o ícone por ASSETCATALOG_COMPILER_APPICON_NAME (AppIcon) e CFBundleIconName, como no Uai. O Review e o Review Debug usam o mesmo ícone por enquanto. O Uai tem uma variante de Debug (AppIconDebug.icon); se o Review terá uma é escolha do Gui.
+- project.yml aponta o ícone por ASSETCATALOG_COMPILER_APPICON_NAME (AppIcon) e CFBundleIconName, como no Uai. O Review Debug usa App/AppIconDebug.icon, como no Uai (Gui, 07/12): a mesma Lente com um grupo Debug na frente, uma camada 8_debug.svg com aro e faixa "DEBUG" em âmbar, chapada (vidro desligado, sem sombra, sem especular, sem translucência). A camada é a 4-debug.svg do Uai, copiada sem mudança, então o âmbar é o da homologação da suíte (#F5B333). Dentro da interface do Review o âmbar continua só para privacidade.
 - O icon.json foi escrito à mão a partir do formato do Uai e do Maré. As chaves que eles não usam (cor por camada e Plus Lighter) precisam da conferência no Mac: abrir no Icon Composer e compilar.
 - O glifo fica em docs/icone e só entra no catálogo do app (como review.lente.symbolset) depois de validado no SF Symbols. Hoje o Review não tem item na barra de menus.
 

@@ -16,7 +16,7 @@ Atualizado: 07/12/2026 (ícone Lente).
 - Local, sem conta e sem envio de documento para fora.
 - Review antes da Oficina; estrutura nova no review, trazendo do conceito só o que servir; interface nova vinda do projeto de chats (07/12, docs/decisoes.md).
 - Personalidade visual: prova gráfica não literal sobre a base A "Documento no centro" (07/12, docs/briefs/personalidade.md). Herança da Oficina em aberto.
-- Ícone Lente, verde floresta com lente e retícula; o verde entra na paleta, marinho e ciano seguem (07/12, docs/briefs/icone.md).
+- Ícone Lente, verde floresta com lente e retícula; o verde entra na paleta, marinho e ciano seguem; o Review Debug tem variante com faixa DEBUG, como no Uai (07/12, docs/briefs/icone.md).
 - Casca de Mac: SwiftUI nativo, comum com a Oficina (07/12, docs/briefs/casca-mac.md), com macOS 27 no mínimo (07/12, docs/decisoes.md).
 - Bilíngue, inglês e português do Brasil, pelo idioma do sistema, no Review e na Oficina (07/12, docs/decisoes.md).
 - Escopo ampliado além das 13 ferramentas: leitor com anotação, lote e automação, privacidade automática (07/12, docs/decisoes.md).
@@ -24,7 +24,6 @@ Atualizado: 07/12/2026 (ícone Lente).
 ## Pendências do Gui
 
 - Ícone Lente, o que só dá para ver no Mac (docs/briefs/icone.md): validar o glifo no SF Symbols; ver no Icon Composer se o vidro do sistema dispensa a camada 6_brilho; o modo transparente sobre um papel de parede real; o ícone ao lado do BFO, do Uai e do Nó no Dock.
-- Ícone do Review Debug: o mesmo do Review ou uma variante, como no Uai.
 - Decidir o que a Oficina herda da personalidade do Review.
 - Levar ao coordenador da Oficina que a casca comum é SwiftUI nativo e bilíngue.
 
