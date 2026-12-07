@@ -7,9 +7,15 @@ struct ComandosDoReview: Commands {
     @FocusedValue(ModeloDoLeitor.self) private var leitor
 
     var body: some Commands {
-        InspectorCommands()
-
+        // O item padrão do painel lateral (InspectorCommands) saía com tradução misturada do
+        // sistema ("Inspetor de Show"). O Review usa o próprio, com o nome do painel.
         CommandGroup(after: .toolbar) {
+            Button(leitor?.ferramentasVisiveis == false ? "Mostrar Ferramentas" : "Ocultar Ferramentas") {
+                leitor?.ferramentasVisiveis.toggle()
+            }
+            .keyboardShortcut("i", modifiers: [.control, .command])
+            .disabled(leitor == nil)
+
             Toggle("Marcas da prova", isOn: $marcas)
                 .keyboardShortcut("m", modifiers: [.option, .command])
 

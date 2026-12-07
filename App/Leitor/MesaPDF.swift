@@ -11,6 +11,8 @@ final class MesaPDF: PDFView {
 
     let marcas = MarcasDaProva()
     private weak var areaObservada: NSClipView?
+    /// Se a mesa já foi posta no começo do documento depois de ganhar tamanho.
+    private var posicionada = false
 
     override init(frame: NSRect) {
         super.init(frame: frame)
@@ -34,7 +36,11 @@ final class MesaPDF: PDFView {
     required init?(coder: NSCoder) { fatalError("MesaPDF só nasce em código") }
 
     override var document: PDFDocument? {
-        didSet { observarRolagem() }
+        didSet {
+            posicionada = false
+            needsLayout = true
+            observarRolagem()
+        }
     }
 
     override func layout() {
@@ -46,6 +52,25 @@ final class MesaPDF: PDFView {
         marcas.frame = bounds
         marcas.needsDisplay = true
         observarRolagem()
+
+        // A mesa nasce com tamanho zero. O PDFView ajusta a escala quando ganha tamanho, mas a
+        // rolagem fica onde o cálculo com tamanho zero deixou, e o documento abria no meio.
+        // Na primeira vez com tamanho de verdade, a mesa vai para a página 1, ajustada à janela.
+        // É intencional abrir sempre assim: lembrar a última posição fica para o leitor completo.
+        if !posicionada, document != nil, bounds.width > 0, bounds.height > 0 {
+            posicionada = true
+            Task { @MainActor [weak self] in self?.irParaOComeco() }
+        }
+    }
+
+    /// Página 1, do topo, ajustada à janela.
+    func irParaOComeco() {
+        guard let primeira = document?.page(at: 0) else { return }
+        autoScales = true
+        let caixa = primeira.bounds(for: displayBox)
+        go(to: PDFDestination(page: primeira, at: NSPoint(x: caixa.minX, y: caixa.maxY)))
+        paginaMudou()
+        escalaMudou()
     }
 
     override func viewDidChangeEffectiveAppearance() {

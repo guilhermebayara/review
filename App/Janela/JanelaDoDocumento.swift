@@ -23,7 +23,7 @@ struct JanelaDoDocumento: View {
         } detail: {
             mesa
         }
-        .inspector(isPresented: $ferramentasVisiveis) {
+        .inspector(isPresented: $modelo.ferramentasVisiveis) {
             PainelDeFerramentas(modelo: modelo)
                 .inspectorColumnWidth(min: 260, ideal: 300, max: 380)
         }
@@ -32,9 +32,15 @@ struct JanelaDoDocumento: View {
         .navigationTitle(modelo.nomeDoArquivo)
         .focusedSceneValue(modelo)
         .frame(minWidth: 900, minHeight: 600)
-        .task { modelo.preparar() }
+        .task {
+            modelo.ferramentasVisiveis = ferramentasVisiveis
+            modelo.preparar()
+        }
+        .onChange(of: modelo.ferramentasVisiveis) { _, visiveis in
+            ferramentasVisiveis = visiveis
+        }
         .onChange(of: modelo.buscaPedida) { _, pedida in
-            if pedida { ferramentasVisiveis = true }
+            if pedida { modelo.ferramentasVisiveis = true }
         }
     }
 
@@ -105,7 +111,7 @@ struct JanelaDoDocumento: View {
 
         ToolbarItem(placement: .primaryAction) {
             Button {
-                ferramentasVisiveis.toggle()
+                modelo.ferramentasVisiveis.toggle()
             } label: {
                 Label("Ferramentas", systemImage: "square.grid.2x2")
                     .labelStyle(.titleAndIcon)

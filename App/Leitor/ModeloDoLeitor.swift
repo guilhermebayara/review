@@ -20,6 +20,8 @@ final class ModeloDoLeitor {
     private(set) var escala: CGFloat = 1
     private(set) var ajustadoAJanela = true
     private(set) var selo: Selo?
+    /// Painel de Ferramentas aberto. A janela guarda o valor entre aberturas.
+    var ferramentasVisiveis = true
     /// Ligado por ⌘K: a janela mostra as Ferramentas e o painel põe o foco na busca e desliga.
     var buscaPedida = false
 
