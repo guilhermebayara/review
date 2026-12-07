@@ -8,3 +8,10 @@ O que foi decidido e não está no "a construir" do painel. Item grande ganha br
 - O oficial começa no repo review, com estrutura nova. Do review-concepts vem só o que servir, junto com os testes. Critério do Gui: o caminho que entrega o melhor resultado final, mesmo que custe mais código.
 - Interface nova, a partir de um conceito visual que o Gui traz do projeto de chats. O visual do conceito, feito no Antigravity, fica só como referência de escopo.
 - Casca de Mac: SwiftUI nativo, com PDFKit e motores locais, para o Review e para a Oficina (Gui, pelo brief docs/briefs/casca-mac.md). Do conceito vêm o escopo, a lógica do parser de intervalos, o desenho do diff e os casos de teste, reescritos em Swift.
+- Escopo além das 13 ferramentas do conceito (Gui, depois de comparar com PDF Expert, UPDF, PDFgear, Acrobat e Pré-Visualização): leitor com anotação básica, lote e automação, privacidade automática com opção de desligar. Os três estão no "a construir".
+- Editar o texto que já existe no PDF continua fora, como no conceito.
+
+## Para depois (backlog)
+
+- Leitor completo, com biblioteca e busca entre arquivos (Gui, 07/12).
+- Assinatura com certificado digital ICP-Brasil e verificação de assinaturas recebidas. Não é necessidade agora (Gui, 07/12).
