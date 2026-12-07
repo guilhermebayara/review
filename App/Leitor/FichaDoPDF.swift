@@ -112,7 +112,8 @@ enum LeitorDeFontes {
     private static func temArquivo(_ fonte: CGPDFDictionaryRef) -> Bool {
         guard let descritor = dicionario(fonte, "FontDescriptor") else { return false }
         var fluxo: CGPDFStreamRef?
-        return ["FontFile", "FontFile2", "FontFile3"].contains { chave in
+        let chaves: [String] = ["FontFile", "FontFile2", "FontFile3"]
+        return chaves.contains { (chave: String) -> Bool in
             CGPDFDictionaryGetStream(descritor, chave, &fluxo)
         }
     }
