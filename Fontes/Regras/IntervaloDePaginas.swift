@@ -1,6 +1,6 @@
 // O intervalo de páginas que a pessoa digita, como "1-3, 6, 8-10", vira a lista de páginas
 // escolhidas. Reescrita em Swift do rangeParser.ts do conceito (guilhermebayara/review-concepts),
-// com o mesmo comportamento e as mesmas mensagens.
+// com o mesmo comportamento e as mesmas mensagens, agora também em inglês.
 
 /// As páginas escolhidas, contadas a partir de zero, na ordem em que foram pedidas e sem repetição.
 public struct SelecaoDePaginas: Equatable, Sendable {
@@ -15,7 +15,8 @@ public struct SelecaoDePaginas: Equatable, Sendable {
     }
 }
 
-/// Por que o intervalo digitado não serve. A mensagem é a que aparece para a pessoa.
+/// Por que o intervalo digitado não serve. A mensagem é a que aparece para a pessoa, no idioma
+/// do app.
 public enum ErroDeIntervalo: Error, Equatable, Sendable {
     case documentoSemPaginas
     case vazio
@@ -27,7 +28,15 @@ public enum ErroDeIntervalo: Error, Equatable, Sendable {
     case intervaloAlemDoTotal(trecho: String, total: Int)
     case formatoInvalido(trecho: String)
 
-    public var mensagem: String {
+    public func mensagem(em idioma: Idioma) -> String {
+        switch idioma {
+        case .portugues: emPortugues
+        case .ingles: emIngles
+        }
+    }
+
+    /// As mensagens do conceito, como estavam.
+    private var emPortugues: String {
         switch self {
         case .documentoSemPaginas:
             return "O documento selecionado não possui páginas válidas."
@@ -38,20 +47,39 @@ public enum ErroDeIntervalo: Error, Equatable, Sendable {
         case .paginaAbaixoDeUm(let trecho):
             return "A página \"\(trecho)\" não é válida. A numeração começa em 1."
         case .paginaAlemDoTotal(let pagina, let total):
-            return "A página \(pagina) excede o total de \(total) \(paginas(total)) do documento."
+            return "A página \(pagina) excede o total de \(total) \(total == 1 ? "página" : "páginas") do documento."
         case .intervaloAbaixoDeUm(let trecho):
             return "Intervalo inválido em \"\(trecho)\". A numeração das páginas começa em 1."
         case .intervaloInvertido(let trecho, let inicio, let fim):
             return "Intervalo invertido em \"\(trecho)\". O número inicial (\(inicio)) deve ser menor ou igual ao final (\(fim))."
         case .intervaloAlemDoTotal(let trecho, let total):
-            return "O intervalo \"\(trecho)\" ultrapassa o total de \(total) \(paginas(total)) do documento."
+            return "O intervalo \"\(trecho)\" ultrapassa o total de \(total) \(total == 1 ? "página" : "páginas") do documento."
         case .formatoInvalido(let trecho):
             return "Formato inválido em \"\(trecho)\". Use apenas números, hífen e vírgula (ex.: 1-3, 6, 8-10)."
         }
     }
 
-    private func paginas(_ total: Int) -> String {
-        total == 1 ? "página" : "páginas"
+    private var emIngles: String {
+        switch self {
+        case .documentoSemPaginas:
+            return "The selected document has no valid pages."
+        case .vazio:
+            return "Enter at least one page or range (e.g., 1-3, 6, 8-10)."
+        case .trechoVazio:
+            return "There is an extra comma or an empty part in the range."
+        case .paginaAbaixoDeUm(let trecho):
+            return "Page \"\(trecho)\" is not valid. Numbering starts at 1."
+        case .paginaAlemDoTotal(let pagina, let total):
+            return "Page \(pagina) is beyond the document\u{2019}s total of \(total) \(total == 1 ? "page" : "pages")."
+        case .intervaloAbaixoDeUm(let trecho):
+            return "Invalid range in \"\(trecho)\". Page numbering starts at 1."
+        case .intervaloInvertido(let trecho, let inicio, let fim):
+            return "Reversed range in \"\(trecho)\". The first number (\(inicio)) must be less than or equal to the last (\(fim))."
+        case .intervaloAlemDoTotal(let trecho, let total):
+            return "The range \"\(trecho)\" goes beyond the document\u{2019}s total of \(total) \(total == 1 ? "page" : "pages")."
+        case .formatoInvalido(let trecho):
+            return "Invalid format in \"\(trecho)\". Use only numbers, hyphens and commas (e.g., 1-3, 6, 8-10)."
+        }
     }
 }
 

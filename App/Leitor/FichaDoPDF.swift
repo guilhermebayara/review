@@ -21,7 +21,8 @@ struct FichaDoPDF: Equatable {
 
     @MainActor
     static func ler(_ documento: PDFDocument, bytes: Int) -> FichaDoPDF {
-        let tamanho = TamanhoDeArquivo.texto(bytes: bytes)
+        let idioma = Idioma.doApp
+        let tamanho = TamanhoDeArquivo.texto(bytes: bytes, idioma: idioma)
         let versao = VersaoDoPDF.texto(maior: documento.majorVersion, menor: documento.minorVersion)
 
         // Com senha de abertura, nada além do tamanho e da versão aparece antes de destrancar.
@@ -36,7 +37,7 @@ struct FichaDoPDF: Equatable {
         formatos.reserveCapacity(lidas)
         for indice in 0..<lidas {
             guard let pagina = documento.page(at: indice) else { continue }
-            formatos.append(formatoDa(pagina))
+            formatos.append(formatoDa(pagina, idioma: idioma))
         }
 
         let amostra = min(total, amostraDeTexto)
@@ -49,11 +50,11 @@ struct FichaDoPDF: Equatable {
         let fontes = documento.documentRef.map { LeitorDeFontes.contar($0, limite: lidas) } ?? (total: 0, embutidas: 0)
 
         return FichaDoPDF(
-            formato: FormatoDePapel.resumo(formatos),
+            formato: FormatoDePapel.resumo(formatos, idioma: idioma),
             paginas: String(total),
             tamanho: tamanho,
-            texto: TextoDoPDF(paginasComTexto: comTexto, paginasLidas: amostra).texto,
-            fontes: FontesDoPDF.resumo(total: fontes.total, embutidas: fontes.embutidas),
+            texto: TextoDoPDF(paginasComTexto: comTexto, paginasLidas: amostra).texto(em: idioma),
+            fontes: FontesDoPDF.resumo(total: fontes.total, embutidas: fontes.embutidas, idioma: idioma),
             versao: versao,
             protegido: false
         )
@@ -61,9 +62,9 @@ struct FichaDoPDF: Equatable {
 
     /// O formato de uma página, pela área visível (crop box).
     @MainActor
-    static func formatoDa(_ pagina: PDFPage) -> String {
+    static func formatoDa(_ pagina: PDFPage, idioma: Idioma = .doApp) -> String {
         let caixa = pagina.bounds(for: .cropBox)
-        return FormatoDePapel.nome(largura: Double(caixa.width), altura: Double(caixa.height))
+        return FormatoDePapel.nome(largura: Double(caixa.width), altura: Double(caixa.height), idioma: idioma)
     }
 }
 

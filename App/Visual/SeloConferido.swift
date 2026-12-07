@@ -41,9 +41,10 @@ struct SeloConferido: View {
     private var titulo: Text {
         switch selo.titulo {
         case .conferido:
-            Text("Conferido")
+            return Text("Conferido")
         case .lote(let feitos, let total):
-            Text("\(Text("\(feitos)/\(total)").font(Mono.fonte(13, peso: .semibold))) conferidos")
+            let contagem = Text(verbatim: "\(feitos)/\(total)").font(Mono.fonte(13, peso: .semibold))
+            return Text("\(contagem) conferidos")
         }
     }
 }

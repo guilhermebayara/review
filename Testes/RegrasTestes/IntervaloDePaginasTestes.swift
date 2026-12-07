@@ -35,14 +35,14 @@ struct IntervaloDePaginasTestes {
         #expect(s.repetidas == 1)
     }
 
-    @Test("Recusa entradas inválidas com mensagens claras em português")
+    @Test("Recusa entradas inválidas com mensagens claras")
     func invalidas() {
         #expect(erro("   ", 5) == .vazio)
-        #expect(erro("0, 2", 5)?.mensagem.contains("começa em 1") == true)
-        #expect(erro("5-2", 5)?.mensagem.contains("invertido") == true)
-        #expect(erro("1-3, 9", 5)?.mensagem.contains("excede o total") == true)
-        #expect(erro("1-3, abc", 5)?.mensagem.contains("Formato inválido") == true)
-        #expect(erro("1-2, ", 5)?.mensagem.contains("vírgula") == true)
+        #expect(erro("0, 2", 5)?.mensagem(em: .portugues).contains("começa em 1") == true)
+        #expect(erro("5-2", 5)?.mensagem(em: .portugues).contains("invertido") == true)
+        #expect(erro("1-3, 9", 5)?.mensagem(em: .portugues).contains("excede o total") == true)
+        #expect(erro("1-3, abc", 5)?.mensagem(em: .portugues).contains("Formato inválido") == true)
+        #expect(erro("1-2, ", 5)?.mensagem(em: .portugues).contains("vírgula") == true)
     }
 
     // MARK: - Cantos
@@ -104,9 +104,67 @@ struct IntervaloDePaginasTestes {
 
     @Test("Mensagens com singular e plural")
     func mensagens() {
-        #expect(erro("2", 1)?.mensagem == "A página 2 excede o total de 1 página do documento.")
-        #expect(erro("1-9", 3)?.mensagem == "O intervalo \"1-9\" ultrapassa o total de 3 páginas do documento.")
-        #expect(erro("5-2", 5)?.mensagem == "Intervalo invertido em \"5-2\". O número inicial (5) deve ser menor ou igual ao final (2).")
+        #expect(erro("2", 1)?.mensagem(em: .portugues) == "A página 2 excede o total de 1 página do documento.")
+        #expect(erro("1-9", 3)?.mensagem(em: .portugues) == "O intervalo \"1-9\" ultrapassa o total de 3 páginas do documento.")
+        #expect(erro("5-2", 5)?.mensagem(em: .portugues) == "Intervalo invertido em \"5-2\". O número inicial (5) deve ser menor ou igual ao final (2).")
+    }
+
+    // MARK: - Idiomas
+
+    /// Um caso de cada erro, para conferir as mensagens nos dois idiomas.
+    static let todosOsErros: [ErroDeIntervalo] = [
+        .documentoSemPaginas,
+        .vazio,
+        .trechoVazio,
+        .paginaAbaixoDeUm(trecho: "0"),
+        .paginaAlemDoTotal(pagina: "9", total: 5),
+        .intervaloAbaixoDeUm(trecho: "0-2"),
+        .intervaloInvertido(trecho: "5-2", inicio: 5, fim: 2),
+        .intervaloAlemDoTotal(trecho: "1-9", total: 5),
+        .formatoInvalido(trecho: "abc"),
+    ]
+
+    @Test("Mensagens completas em português", arguments: zip(todosOsErros, [
+        "O documento selecionado não possui páginas válidas.",
+        "Informe ao menos uma página ou intervalo (ex.: 1-3, 6, 8-10).",
+        "Há uma vírgula extra ou um trecho vazio no intervalo informado.",
+        "A página \"0\" não é válida. A numeração começa em 1.",
+        "A página 9 excede o total de 5 páginas do documento.",
+        "Intervalo inválido em \"0-2\". A numeração das páginas começa em 1.",
+        "Intervalo invertido em \"5-2\". O número inicial (5) deve ser menor ou igual ao final (2).",
+        "O intervalo \"1-9\" ultrapassa o total de 5 páginas do documento.",
+        "Formato inválido em \"abc\". Use apenas números, hífen e vírgula (ex.: 1-3, 6, 8-10).",
+    ]))
+    func emPortugues(erro: ErroDeIntervalo, esperada: String) {
+        #expect(erro.mensagem(em: .portugues) == esperada)
+    }
+
+    @Test("Mensagens completas em inglês", arguments: zip(todosOsErros, [
+        "The selected document has no valid pages.",
+        "Enter at least one page or range (e.g., 1-3, 6, 8-10).",
+        "There is an extra comma or an empty part in the range.",
+        "Page \"0\" is not valid. Numbering starts at 1.",
+        "Page 9 is beyond the document\u{2019}s total of 5 pages.",
+        "Invalid range in \"0-2\". Page numbering starts at 1.",
+        "Reversed range in \"5-2\". The first number (5) must be less than or equal to the last (2).",
+        "The range \"1-9\" goes beyond the document\u{2019}s total of 5 pages.",
+        "Invalid format in \"abc\". Use only numbers, hyphens and commas (e.g., 1-3, 6, 8-10).",
+    ]))
+    func emIngles(erro: ErroDeIntervalo, esperada: String) {
+        #expect(erro.mensagem(em: .ingles) == esperada)
+    }
+
+    @Test("Singular e plural em inglês")
+    func singularEmIngles() {
+        #expect(erro("2", 1)?.mensagem(em: .ingles) == "Page 2 is beyond the document\u{2019}s total of 1 page.")
+        #expect(erro("1-9", 1)?.mensagem(em: .ingles) == "The range \"1-9\" goes beyond the document\u{2019}s total of 1 page.")
+    }
+
+    @Test("Os dois idiomas diferem em toda mensagem")
+    func idiomasDiferem() {
+        for erro in Self.todosOsErros {
+            #expect(erro.mensagem(em: .portugues) != erro.mensagem(em: .ingles))
+        }
     }
 
     // MARK: - Resumo

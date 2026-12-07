@@ -8,15 +8,16 @@ struct ComandosDoReview: Commands {
 
     var body: some Commands {
         // O item padrão do painel lateral (InspectorCommands) saía com tradução misturada do
-        // sistema ("Inspetor de Show"). O Review usa o próprio, com o nome do painel.
+        // sistema ("Inspetor de Show"). O Review usa o próprio, com o nome do painel. Os textos
+        // dos menus estão no catálogo (Recursos/Localizable.xcstrings), em inglês e português.
         CommandGroup(after: .toolbar) {
-            Button(leitor?.barraVisivel == false ? "Mostrar Barra Lateral" : "Ocultar Barra Lateral") {
+            Button(leitor?.barraVisivel == false ? String(localized: "Mostrar Barra Lateral") : String(localized: "Ocultar Barra Lateral")) {
                 leitor?.barraVisivel.toggle()
             }
             .keyboardShortcut("s", modifiers: [.control, .command])
             .disabled(leitor == nil)
 
-            Button(leitor?.ferramentasVisiveis == false ? "Mostrar Ferramentas" : "Ocultar Ferramentas") {
+            Button(leitor?.ferramentasVisiveis == false ? String(localized: "Mostrar Ferramentas") : String(localized: "Ocultar Ferramentas")) {
                 leitor?.ferramentasVisiveis.toggle()
             }
             .keyboardShortcut("i", modifiers: [.control, .command])
@@ -52,11 +53,11 @@ struct ComandosDoReview: Commands {
         // para ver o momento de conclusão na homologação.
         CommandMenu("Homologação") {
             Button("Mostrar selo Conferido") {
-                leitor?.mostrar(Selo(titulo: .conferido, detalhe: "Numeração em 11 páginas · ⌘Z desfaz"))
+                leitor?.mostrar(Selo(titulo: .conferido, detalhe: String(localized: "Numeração em 11 páginas · ⌘Z desfaz")))
             }
             .disabled(leitor == nil)
             Button("Mostrar selo de lote") {
-                leitor?.mostrar(Selo(titulo: .lote(feitos: 48, total: 48), detalhe: "115 MB viraram 29 MB · em Prontos"))
+                leitor?.mostrar(Selo(titulo: .lote(feitos: 48, total: 48), detalhe: String(localized: "115 MB viraram 29 MB · em Prontos")))
             }
             .disabled(leitor == nil)
         }

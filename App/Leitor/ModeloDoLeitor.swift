@@ -36,7 +36,7 @@ final class ModeloDoLeitor {
     /// O PDFDocument lê o arquivo aos poucos; a ficha, que percorre as páginas, fica para depois.
     init(dados: Data, arquivo: URL?) {
         documento = PDFDocument(data: dados)
-        nomeDoArquivo = arquivo?.lastPathComponent ?? "Sem título.pdf"
+        nomeDoArquivo = arquivo?.lastPathComponent ?? String(localized: "Sem título.pdf")
         bytes = dados.count
     }
 
@@ -52,7 +52,7 @@ final class ModeloDoLeitor {
         guard let documento, let ficha, !ficha.protegido, totalDePaginas > 0 else {
             return ficha?.tamanho ?? ""
         }
-        let formato = documento.page(at: paginaAtual).map(FichaDoPDF.formatoDa) ?? ""
+        let formato = documento.page(at: paginaAtual).map { FichaDoPDF.formatoDa($0) } ?? ""
         return Numeracao.linhaDeDetalhe(pagina: paginaAtual + 1, total: totalDePaginas, formato: formato, tamanho: ficha.tamanho)
     }
 

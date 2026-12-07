@@ -1,12 +1,19 @@
 # Review
 
-App de Mac para tarefas com PDF, em português e local: organizar, editar e assinar, converter e otimizar, revisar e proteger. Só PDF. Imagem, vídeo e compactado em lote são da Oficina (guilhermebayara/oficinateste), outro app.
+App de Mac para tarefas com PDF, local e bilíngue (inglês e português do Brasil): organizar, editar e assinar, converter e otimizar, revisar e proteger. Só PDF. Imagem, vídeo e compactado em lote são da Oficina (guilhermebayara/oficinateste), outro app.
 
 As regras comuns estão em https://github.com/guilhermebayara/gestao (painel-gestao.md e ferramentas.md). As regras deste repositório valem sobre as de lá.
 
 ## Base comum com a Oficina (Gui, 07/12)
 
 Review e Oficina são apps separados com base comum: casca de Mac, adaptador de arquivos e visual. Juntar os dois, ou mudar o que é comum, só com o Gui.
+
+## Idiomas do app (Gui, 07/12)
+
+- O Review e a Oficina falam inglês e português do Brasil e seguem o idioma do sistema. Num Mac em outro idioma, abrem em inglês.
+- Todo texto que aparece para a pessoa entra nos dois idiomas: interface, menus, dicas, rótulos de acessibilidade e mensagens das regras. Texto novo sem a tradução é defeito.
+- Os textos do app ficam em App/Recursos/Localizable.xcstrings, com a chave em português e o inglês ao lado. Os textos do módulo Regras recebem o idioma de quem chama (Idioma.doApp no app) e têm teste nos dois idiomas. O teste CatalogoDoAppTestes confere, na nuvem, que todo texto fixo do app está no catálogo com inglês.
+- Documentação, commits, PRs e relatórios continuam só em português (seção Escrita).
 
 ## De onde parte
 
