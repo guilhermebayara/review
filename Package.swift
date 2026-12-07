@@ -6,7 +6,7 @@ import PackageDescription
 
 let package = Package(
     name: "ReviewModulos",
-    platforms: [.macOS("26.0")],
+    platforms: [.macOS("27.0")],
     products: [
         .library(name: "Regras", targets: ["Regras"]),
     ],

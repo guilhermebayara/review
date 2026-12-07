@@ -1,7 +1,7 @@
 # Painel: Review
 
 Quem escreve aqui é o coordenador do Review. Regras em CLAUDE.md.
-Atualizado: 07/12/2026 (fundação na homologação).
+Atualizado: 07/12/2026 (macOS 27 no mínimo).
 
 ## Situação
 
@@ -15,7 +15,7 @@ Atualizado: 07/12/2026 (fundação na homologação).
 - Só PDF. Review e Oficina são apps separados com base comum (casca de Mac, adaptador de arquivos, visual); juntar só com o Gui (07/12).
 - Local, sem conta e sem envio de documento para fora.
 - Review antes da Oficina; estrutura nova no review, trazendo do conceito só o que servir; interface nova vinda do projeto de chats (07/12, docs/decisoes.md).
-- Casca de Mac: SwiftUI nativo, comum com a Oficina (07/12, docs/briefs/casca-mac.md).
+- Casca de Mac: SwiftUI nativo, comum com a Oficina (07/12, docs/briefs/casca-mac.md), com macOS 27 no mínimo (07/12, docs/decisoes.md).
 - Escopo ampliado além das 13 ferramentas: leitor com anotação, lote e automação, privacidade automática (07/12, docs/decisoes.md).
 
 ## Pendências do Gui
