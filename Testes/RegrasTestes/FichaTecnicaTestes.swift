@@ -16,30 +16,30 @@ struct FichaTecnicaTestes {
         (29_000_000, "29 MB"),
     ])
     func doBrief(bytes: Int, esperado: String) {
-        #expect(TamanhoDeArquivo.texto(bytes: bytes) == esperado)
+        #expect(TamanhoDeArquivo.texto(bytes: bytes, idioma: .portugues) == esperado)
     }
 
     @Test("Bytes, singular e zero")
     func bytes() {
-        #expect(TamanhoDeArquivo.texto(bytes: 0) == "0 bytes")
-        #expect(TamanhoDeArquivo.texto(bytes: 1) == "1 byte")
-        #expect(TamanhoDeArquivo.texto(bytes: 999) == "999 bytes")
-        #expect(TamanhoDeArquivo.texto(bytes: 1000) == "1 KB")
+        #expect(TamanhoDeArquivo.texto(bytes: 0, idioma: .portugues) == "0 bytes")
+        #expect(TamanhoDeArquivo.texto(bytes: 1, idioma: .portugues) == "1 byte")
+        #expect(TamanhoDeArquivo.texto(bytes: 999, idioma: .portugues) == "999 bytes")
+        #expect(TamanhoDeArquivo.texto(bytes: 1000, idioma: .portugues) == "1 KB")
     }
 
     @Test("Arredondamento que passa para a próxima unidade")
     func viraProximaUnidade() {
-        #expect(TamanhoDeArquivo.texto(bytes: 999_600) == "1,0 MB")
-        #expect(TamanhoDeArquivo.texto(bytes: 9_960_000) == "10 MB")
-        #expect(TamanhoDeArquivo.texto(bytes: 999_600_000) == "1,0 GB")
+        #expect(TamanhoDeArquivo.texto(bytes: 999_600, idioma: .portugues) == "1,0 MB")
+        #expect(TamanhoDeArquivo.texto(bytes: 9_960_000, idioma: .portugues) == "10 MB")
+        #expect(TamanhoDeArquivo.texto(bytes: 999_600_000, idioma: .portugues) == "1,0 GB")
     }
 
     @Test("Casa decimal só abaixo de 10")
     func casaDecimal() {
-        #expect(TamanhoDeArquivo.texto(bytes: 9_940_000) == "9,9 MB")
-        #expect(TamanhoDeArquivo.texto(bytes: 10_400_000) == "10 MB")
-        #expect(TamanhoDeArquivo.texto(bytes: 2_000_000) == "2,0 MB")
-        #expect(TamanhoDeArquivo.texto(bytes: 3_250_000_000) == "3,3 GB")
+        #expect(TamanhoDeArquivo.texto(bytes: 9_940_000, idioma: .portugues) == "9,9 MB")
+        #expect(TamanhoDeArquivo.texto(bytes: 10_400_000, idioma: .portugues) == "10 MB")
+        #expect(TamanhoDeArquivo.texto(bytes: 2_000_000, idioma: .portugues) == "2,0 MB")
+        #expect(TamanhoDeArquivo.texto(bytes: 3_250_000_000, idioma: .portugues) == "3,3 GB")
     }
 
     // MARK: - Formato
@@ -54,37 +54,37 @@ struct FichaTecnicaTestes {
         (1190.55, 841.89, "A3"),
     ])
     func conhecidos(largura: Double, altura: Double, esperado: String) {
-        #expect(FormatoDePapel.nome(largura: largura, altura: altura) == esperado)
+        #expect(FormatoDePapel.nome(largura: largura, altura: altura, idioma: .portugues) == esperado)
     }
 
     @Test("Fora dos conhecidos, em milímetros")
     func milimetros() {
-        #expect(FormatoDePapel.nome(largura: 283.46, altura: 425.2) == "100×150 mm")
+        #expect(FormatoDePapel.nome(largura: 283.46, altura: 425.2, idioma: .portugues) == "100×150 mm")
     }
 
     @Test("Resumo do documento")
     func resumo() {
-        #expect(FormatoDePapel.resumo(["A4", "A4"]) == "A4")
-        #expect(FormatoDePapel.resumo(["A4", "Carta"]) == "misto")
-        #expect(FormatoDePapel.resumo([]) == "nenhum")
+        #expect(FormatoDePapel.resumo(["A4", "A4"], idioma: .portugues) == "A4")
+        #expect(FormatoDePapel.resumo(["A4", "Carta"], idioma: .portugues) == "misto")
+        #expect(FormatoDePapel.resumo([], idioma: .portugues) == "nenhum")
     }
 
     // MARK: - Texto, fontes e versão
 
     @Test("Texto pesquisável pela amostra")
     func texto() {
-        #expect(TextoDoPDF(paginasComTexto: 8, paginasLidas: 8).texto == "pesquisável")
-        #expect(TextoDoPDF(paginasComTexto: 3, paginasLidas: 8).texto == "em parte")
-        #expect(TextoDoPDF(paginasComTexto: 0, paginasLidas: 8).texto == "só imagem")
+        #expect(TextoDoPDF(paginasComTexto: 8, paginasLidas: 8).texto(em: .portugues) == "pesquisável")
+        #expect(TextoDoPDF(paginasComTexto: 3, paginasLidas: 8).texto(em: .portugues) == "em parte")
+        #expect(TextoDoPDF(paginasComTexto: 0, paginasLidas: 8).texto(em: .portugues) == "só imagem")
         #expect(TextoDoPDF(paginasComTexto: 0, paginasLidas: 0) == .soImagem)
     }
 
     @Test("Resumo das fontes")
     func fontes() {
-        #expect(FontesDoPDF.resumo(total: 3, embutidas: 3) == "3 embutidas")
-        #expect(FontesDoPDF.resumo(total: 1, embutidas: 1) == "1 embutida")
-        #expect(FontesDoPDF.resumo(total: 3, embutidas: 2) == "2 de 3 embutidas")
-        #expect(FontesDoPDF.resumo(total: 0, embutidas: 0) == "nenhuma")
+        #expect(FontesDoPDF.resumo(total: 3, embutidas: 3, idioma: .portugues) == "3 embutidas")
+        #expect(FontesDoPDF.resumo(total: 1, embutidas: 1, idioma: .portugues) == "1 embutida")
+        #expect(FontesDoPDF.resumo(total: 3, embutidas: 2, idioma: .portugues) == "2 de 3 embutidas")
+        #expect(FontesDoPDF.resumo(total: 0, embutidas: 0, idioma: .portugues) == "nenhuma")
     }
 
     @Test("Prefixo de subconjunto sai só quando é de seis maiúsculas")
@@ -121,7 +121,7 @@ struct FichaTecnicaTestes {
 struct CatalogoDeFerramentasTestes {
     @Test("Treze ferramentas em quatro seções numeradas")
     func estrutura() {
-        let secoes = CatalogoDeFerramentas.secoes
+        let secoes = CatalogoDeFerramentas.secoes(em: .portugues)
         #expect(secoes.map(\.numero) == ["01", "02", "03", "04"])
         #expect(secoes.flatMap(\.ferramentas).count == 13)
         let ids = secoes.flatMap(\.ferramentas).map(\.id)
@@ -130,30 +130,30 @@ struct CatalogoDeFerramentasTestes {
 
     @Test("Busca sem acento e sem maiúscula")
     func semAcento() {
-        let paginas = CatalogoDeFerramentas.filtrar("PAGINAS").flatMap(\.ferramentas).map(\.id)
+        let paginas = CatalogoDeFerramentas.filtrar("PAGINAS", em: .portugues).flatMap(\.ferramentas).map(\.id)
         #expect(paginas.contains("numerar"))
         #expect(paginas.contains("reordenar"))
-        let titulo = CatalogoDeFerramentas.filtrar("título").flatMap(\.ferramentas).map(\.id)
+        let titulo = CatalogoDeFerramentas.filtrar("título", em: .portugues).flatMap(\.ferramentas).map(\.id)
         #expect(titulo == ["metadados"])
-        let semAcento = CatalogoDeFerramentas.filtrar("titulo").flatMap(\.ferramentas).map(\.id)
+        let semAcento = CatalogoDeFerramentas.filtrar("titulo", em: .portugues).flatMap(\.ferramentas).map(\.id)
         #expect(semAcento == ["metadados"])
     }
 
     @Test("Busca pelo detalhe e seção vazia sai")
     func peloDetalhe() {
-        let secoes = CatalogoDeFerramentas.filtrar("menor")
+        let secoes = CatalogoDeFerramentas.filtrar("menor", em: .portugues)
         #expect(secoes.map(\.numero) == ["04"])
         #expect(secoes.first?.ferramentas.map(\.id) == ["comprimir"])
     }
 
     @Test("Vários termos valem juntos")
     func variosTermos() {
-        let ids = CatalogoDeFerramentas.filtrar("texto ocr").flatMap(\.ferramentas).map(\.id)
+        let ids = CatalogoDeFerramentas.filtrar("texto ocr", em: .portugues).flatMap(\.ferramentas).map(\.id)
         #expect(ids == ["ocr"])
     }
 
     @Test("Busca vazia devolve tudo")
     func vazia() {
-        #expect(CatalogoDeFerramentas.filtrar("   ") == CatalogoDeFerramentas.secoes)
+        #expect(CatalogoDeFerramentas.filtrar("   ", em: .portugues) == CatalogoDeFerramentas.secoes(em: .portugues))
     }
 }

@@ -127,7 +127,9 @@ private struct BarraDoDocumento: View {
                     Button("Ajustar à janela") { modelo.ajustarAJanela() }
                     Divider()
                     ForEach(ModeloDoLeitor.niveisDeZoom, id: \.self) { nivel in
-                        Button("\(Int(nivel * 100))%") { modelo.definirEscala(nivel) }
+                        Button { modelo.definirEscala(nivel) } label: {
+                            Text(verbatim: "\(Int(nivel * 100))%")
+                        }
                     }
                 } label: {
                     Text(modelo.porcentagem)
@@ -148,12 +150,12 @@ private struct BarraDoDocumento: View {
                 HStack(spacing: 6) {
                     Image(systemName: "square.grid.2x2")
                     Text("Ferramentas")
-                    Text("⌘K").fontWeight(.regular).opacity(0.8)
+                    Text(verbatim: "⌘K").fontWeight(.regular).opacity(0.8)
                 }
             }
             .buttonStyle(BotaoPrincipal())
-            .accessibilityLabel(modelo.ferramentasVisiveis ? "Ocultar Ferramentas" : "Mostrar Ferramentas")
-            .help(modelo.ferramentasVisiveis ? "Ocultar Ferramentas (⌃⌘I)" : "Mostrar Ferramentas (⌃⌘I)")
+            .accessibilityLabel(modelo.ferramentasVisiveis ? String(localized: "Ocultar Ferramentas") : String(localized: "Mostrar Ferramentas"))
+            .help(modelo.ferramentasVisiveis ? String(localized: "Ocultar Ferramentas (⌃⌘I)") : String(localized: "Mostrar Ferramentas (⌃⌘I)"))
         }
         .padding(.horizontal, 14)
         .frame(height: Medidas.linhaDoTopo)

@@ -50,7 +50,7 @@ struct PainelDeFerramentas: View {
             }
 
             ScrollView {
-                let secoes = CatalogoDeFerramentas.filtrar(busca)
+                let secoes = CatalogoDeFerramentas.filtrar(busca, em: .doApp)
                 VStack(alignment: .leading, spacing: 0) {
                     if secoes.isEmpty {
                         Text("Nenhuma ferramenta com “\(busca)”.")
@@ -82,7 +82,7 @@ private struct CampoDeBusca: View {
                 .textFieldStyle(.plain)
                 .focused(emFoco)
                 .onExitCommand { texto = "" }
-            Text("⌘K")
+            Text(verbatim: "⌘K")
                 .font(.system(size: 11))
                 .foregroundStyle(Cores.tintaTerciaria)
                 .accessibilityHidden(true)
@@ -125,9 +125,10 @@ struct CartaoDaFicha: View {
         .accessibilityLabel("Ficha do PDF")
     }
 
-    private func item(_ rotulo: String, _ valor: String) -> some View {
+    private func item(_ rotulo: LocalizedStringKey, _ valor: String) -> some View {
         VStack(alignment: .leading, spacing: 1) {
-            Text(rotulo.uppercased())
+            Text(rotulo)
+                .textCase(.uppercase)
                 .font(.system(size: 10, weight: .semibold))
                 .tracking(0.8)
                 .foregroundStyle(Cores.tintaTerciaria)

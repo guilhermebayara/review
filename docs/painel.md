@@ -1,7 +1,7 @@
 # Painel: Review
 
 Quem escreve aqui é o coordenador do Review. Regras em CLAUDE.md.
-Atualizado: 07/12/2026 (personalidade visual).
+Atualizado: 07/12/2026 (apps bilíngues).
 
 ## Situação
 
@@ -17,13 +17,14 @@ Atualizado: 07/12/2026 (personalidade visual).
 - Review antes da Oficina; estrutura nova no review, trazendo do conceito só o que servir; interface nova vinda do projeto de chats (07/12, docs/decisoes.md).
 - Personalidade visual: prova gráfica não literal sobre a base A "Documento no centro" (07/12, docs/briefs/personalidade.md). Ícone e herança da Oficina em aberto.
 - Casca de Mac: SwiftUI nativo, comum com a Oficina (07/12, docs/briefs/casca-mac.md), com macOS 27 no mínimo (07/12, docs/decisoes.md).
+- Bilíngue, inglês e português do Brasil, pelo idioma do sistema, no Review e na Oficina (07/12, docs/decisoes.md).
 - Escopo ampliado além das 13 ferramentas: leitor com anotação, lote e automação, privacidade automática (07/12, docs/decisoes.md).
 
 ## Pendências do Gui
 
 - Ícone do app: estudo próprio no projeto de chats, partindo da Mira.
 - Decidir o que a Oficina herda da personalidade do Review.
-- Levar ao coordenador da Oficina que a casca comum é SwiftUI nativo.
+- Levar ao coordenador da Oficina que a casca comum é SwiftUI nativo e bilíngue.
 
 ## A construir
 

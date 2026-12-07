@@ -44,7 +44,7 @@ struct Identidade: View {
     var body: some View {
         HStack(spacing: 7) {
             MiraDesenhada(tamanho: 18, tracoNaCaixa: 1.5)
-            Text("Review")
+            Text(verbatim: "Review")
                 .font(.system(size: 15, weight: .bold))
                 .tracking(-0.15)
         }
