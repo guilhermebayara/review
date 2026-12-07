@@ -18,11 +18,13 @@ struct BarraLateral: View {
                 }
                 .buttonStyle(BotaoDeIcone())
                 .help("Ocultar barra lateral (⌃⌘S)")
+                .accessibilityLabel("Ocultar barra lateral")
                 Button { NSDocumentController.shared.openDocument(nil) } label: {
                     Image(systemName: "folder")
                 }
                 .buttonStyle(BotaoDeIcone())
                 .help("Abrir PDF (⌘O)")
+                .accessibilityLabel("Abrir PDF")
             }
             .padding(.horizontal, 8)
             .frame(height: Medidas.linhaDoTopo)

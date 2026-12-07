@@ -43,6 +43,8 @@ final class MesaPDF: PDFView {
         posicionada = false
         needsLayout = true
         observarRolagem()
+        // A rolagem interna pode nascer depois deste aviso: mais uma tentativa no próximo ciclo.
+        Task { @MainActor [weak self] in self?.observarRolagem() }
     }
 
     override func layout() {
@@ -67,15 +69,23 @@ final class MesaPDF: PDFView {
 
     // MARK: - Ponto de leitura
 
+    /// Onde a leitura estava antes de uma mudança de tamanho.
+    private enum Ancora {
+        /// No começo do documento, com a margem de cima à vista (e as cantoneiras de cima).
+        case topo
+        /// O ponto do documento que estava no alto da mesa.
+        case ponto(PDFDestination)
+    }
+
     /// Restauração pendente depois de uma mudança de tamanho, para juntar várias numa só.
-    private var restauracaoPendente: PDFDestination?
+    private var restauracaoPendente: Ancora?
 
     /// Quando a mesa muda de tamanho (Ferramentas ou barra lateral abrindo e fechando, janela
     /// redimensionada), o PDFView refaz o zoom ajustado e perdia o lugar. O ponto do documento
     /// que estava no alto da mesa continua no alto depois da mudança; o zoom pode mudar.
     override func setFrameSize(_ novoTamanho: NSSize) {
         guard posicionada, document != nil, novoTamanho != frame.size, frame.size.width > 0,
-              let ancora = restauracaoPendente ?? pontoDeLeitura() else {
+              let ancora = restauracaoPendente ?? ancoraAtual() else {
             super.setFrameSize(novoTamanho)
             return
         }
@@ -85,34 +95,60 @@ final class MesaPDF: PDFView {
             autoScales = true
         }
         layoutDocumentView()
-        go(to: ancora)
+        voltar(a: ancora)
 
         // O PDFView ainda pode reajustar depois deste ciclo; a âncora volta mais uma vez no próximo.
         guard restauracaoPendente == nil else { return }
         restauracaoPendente = ancora
         Task { @MainActor [weak self] in
-            guard let self, let destino = self.restauracaoPendente else { return }
+            guard let self, let ancora = self.restauracaoPendente else { return }
             self.restauracaoPendente = nil
-            self.go(to: destino)
-            self.marcas.needsDisplay = true
+            self.voltar(a: ancora)
         }
     }
 
-    /// O ponto do documento no alto da mesa, como destino para voltar a ele.
-    private func pontoDeLeitura() -> PDFDestination? {
+    private func ancoraAtual() -> Ancora? {
+        if estaNoTopo() { return .topo }
         let alto = NSPoint(x: bounds.minX, y: isFlipped ? bounds.minY : bounds.maxY)
         guard let pagina = page(for: alto, nearest: true) else { return nil }
-        return PDFDestination(page: pagina, at: convert(alto, to: pagina))
+        return .ponto(PDFDestination(page: pagina, at: convert(alto, to: pagina)))
     }
 
-    /// Página 1, do topo, ajustada à janela.
+    private func voltar(a ancora: Ancora) {
+        switch ancora {
+        case .topo: rolarAoTopo()
+        case .ponto(let destino): go(to: destino)
+        }
+        marcas.needsDisplay = true
+    }
+
+    /// Página 1, do topo, ajustada à janela, com a margem de cima à vista para as cantoneiras.
     func irParaOComeco() {
         guard let primeira = document?.page(at: 0) else { return }
         autoScales = true
-        let caixa = primeira.bounds(for: displayBox)
-        go(to: PDFDestination(page: primeira, at: NSPoint(x: caixa.minX, y: caixa.maxY)))
+        go(to: primeira)
+        rolarAoTopo()
         paginaMudou()
         escalaMudou()
+        observarRolagem()
+    }
+
+    // MARK: - Rolagem
+
+    /// Ir a um ponto da página põe esse ponto colado no alto da mesa e esconde a margem de cima,
+    /// onde ficam as cantoneiras da página 1. Para o começo, a rolagem vai ao topo do documento.
+    private func rolarAoTopo() {
+        guard let area = documentView?.enclosingScrollView?.contentView, let documento = documentView else { return }
+        let y = documento.isFlipped ? documento.bounds.minY : documento.bounds.maxY - area.bounds.height
+        area.scroll(to: NSPoint(x: area.bounds.origin.x, y: y))
+        documentView?.enclosingScrollView?.reflectScrolledClipView(area)
+        marcas.needsDisplay = true
+    }
+
+    private func estaNoTopo() -> Bool {
+        guard let area = documentView?.enclosingScrollView?.contentView, let documento = documentView else { return false }
+        if documento.isFlipped { return area.bounds.minY <= documento.bounds.minY + 1 }
+        return area.bounds.maxY >= documento.bounds.maxY - 1
     }
 
     override func viewDidChangeEffectiveAppearance() {
@@ -135,6 +171,7 @@ final class MesaPDF: PDFView {
     // MARK: - Avisos
 
     @objc private func paginaMudou() {
+        observarRolagem()
         guard let documento = document, let pagina = currentPage else { return }
         aoMudarPagina?(documento.index(for: pagina))
         marcas.needsDisplay = true
@@ -146,6 +183,7 @@ final class MesaPDF: PDFView {
     }
 
     @objc private func redesenharMarcas() {
+        observarRolagem()
         marcas.needsDisplay = true
     }
 
@@ -182,9 +220,13 @@ final class MarcasDaProva: NSView {
         guard ligadas, let mesa, mesa.document != nil,
               let contexto = NSGraphicsContext.current?.cgContext else { return }
 
-        let paginas = mesa.visiblePages.map { pagina in
-            convert(mesa.convert(pagina.bounds(for: mesa.displayBox), from: pagina), from: mesa)
-        }
+        let paginas = mesa.visiblePages
+            .map { pagina in convert(mesa.convert(pagina.bounds(for: mesa.displayBox), from: pagina), from: mesa) }
+            .filter { $0.width > 1 && $0.height > 1 }
+        // Na primeira passada o PDFView ainda não pôs as folhas, e a grade sem o recorte delas
+        // cobria a página. Sem folha à vista, nada é desenhado; o aviso de páginas visíveis traz
+        // a passada seguinte, já com elas.
+        guard !paginas.isEmpty else { return }
 
         // Grade só fora das folhas.
         contexto.saveGState()

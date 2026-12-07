@@ -96,6 +96,7 @@ private struct BarraDoDocumento: View {
                 }
                 .buttonStyle(BotaoDeIcone())
                 .help("Mostrar barra lateral (⌃⌘S)")
+                .accessibilityLabel("Mostrar barra lateral")
             }
 
             VStack(alignment: .leading, spacing: 1) {
@@ -137,6 +138,7 @@ private struct BarraDoDocumento: View {
                 .menuIndicator(.hidden)
                 .fixedSize()
                 .help("Zoom")
+                .accessibilityLabel("Zoom, \(modelo.porcentagem)")
                 .disabled(modelo.documento == nil)
             }
 
@@ -150,6 +152,7 @@ private struct BarraDoDocumento: View {
                 }
             }
             .buttonStyle(BotaoPrincipal())
+            .accessibilityLabel(modelo.ferramentasVisiveis ? "Ocultar Ferramentas" : "Mostrar Ferramentas")
             .help(modelo.ferramentasVisiveis ? "Ocultar Ferramentas (⌃⌘I)" : "Mostrar Ferramentas (⌃⌘I)")
         }
         .padding(.horizontal, 14)
