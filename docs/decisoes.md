@@ -17,6 +17,11 @@ O que foi decidido e não está no "a construir" do painel. Item grande ganha br
 - Ícone do Review: Lente, uma chapa de alumínio anodizado verde floresta com retícula tom sobre tom e uma lente que amplia as linhas, com um fio de azul fora de registro (Gui, 07/12, artefato https://claude.ai/artifact/BGHCZPPaMUuDCRYigekDex#artboard-Lente). O verde floresta passa a fazer parte da paleta do Review; o marinho e o ciano da interface não mudam. Glifo da barra de menus review.lente.svg. Cores, camadas e pendências em docs/briefs/icone.md; o pacote do Icon Composer está em App/AppIcon.icon.
 - O Review Debug tem ícone próprio, como no Uai: a Lente com aro e faixa "DEBUG" na frente, em App/AppIconDebug.icon (Gui, 07/12).
 
+## 08/12/2026
+
+- Versão atual do Review: 0.4.0, uma MENOR por rodada já feita (fundação, interface, bilíngue, ícone), pela regra de versões do gestao (painel-gestao.md, "Versões") (Gui). O app fica em 0.x até entrar no uso diário. A versão está em MARKETING_VERSION no project.yml.
+- Série de nomes das versões MAIORES: termos de gráfica e prova, como Prelo, Fotolito, Clichê e Registro (Gui). Só a MAIOR ganha nome, então o primeiro sai no 1.0, escolhido com o Gui na hora.
+
 ## Para depois (backlog)
 
 - Leitor completo, com biblioteca e busca entre arquivos (Gui, 07/12).

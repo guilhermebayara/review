@@ -1,10 +1,11 @@
 # Painel: Review
 
 Quem escreve aqui é o coordenador do Review. Regras em CLAUDE.md.
-Atualizado: 08/12/2026 (ideias do Stirling-PDF no a construir).
+Atualizado: 08/12/2026 (versão 0.4.0 e série de nomes).
 
 ## Situação
 
+- Versão 0.4.0 (08/12). Próxima rodada com funcionalidade nova sobe a MENOR; só conserto sobe a CORREÇÃO.
 - Entrou como produto em 07/12 (código REV no projetos.md do gestao).
 - Fundação na homologação (PR 4): pacote de módulos com o intervalo de páginas em Swift e 14 testes, e o app mínimo pelo XcodeGen, no molde do BFO. Compilou limpa no Mac em 07/12, com os 14 testes passando.
 - Conceito em guilhermebayara/review-concepts, feito no Antigravity em 06/12.
@@ -20,6 +21,7 @@ Atualizado: 08/12/2026 (ideias do Stirling-PDF no a construir).
 - Casca de Mac: SwiftUI nativo, comum com a Oficina (07/12, docs/briefs/casca-mac.md), com macOS 27 no mínimo (07/12, docs/decisoes.md).
 - Bilíngue, inglês e português do Brasil, pelo idioma do sistema, no Review e na Oficina (07/12, docs/decisoes.md).
 - Escopo ampliado além das 13 ferramentas: leitor com anotação, lote e automação, privacidade automática (07/12, docs/decisoes.md).
+- Versões pela regra do gestao, 0.x até o uso diário; nomes só na MAIOR, da série de termos de gráfica e prova (Prelo, Fotolito, Clichê, Registro), o primeiro no 1.0 (08/12, docs/decisoes.md).
 
 ## Pendências do Gui
 
