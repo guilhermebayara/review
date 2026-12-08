@@ -1,7 +1,7 @@
 # Painel: Review
 
 Quem escreve aqui é o coordenador do Review. Regras em CLAUDE.md.
-Atualizado: 07/12/2026 (ícone Lente).
+Atualizado: 08/12/2026 (ideias do PdfCraft no a construir).
 
 ## Situação
 
@@ -35,3 +35,5 @@ Atualizado: 07/12/2026 (ícone Lente).
 4. Leitor com anotação básica: abrir e ler o PDF, destacar, nota, desenho e comentário, pelo PDFKit.
 5. Lote e automação: fluxos encadeados (por exemplo OCR, comprimir e tirar metadados), lote por pasta, Atalhos da Apple e Ações Rápidas no Finder.
 6. Privacidade automática, com opção de desligar: tarja de dado pessoal brasileiro (CPF, CNPJ, e-mail, telefone) e limpeza do conteúdo escondido (anexos, JavaScript, camadas ocultas). Entra na revisão de outra família junto com a tarja.
+7. Salvar acrescentando ao fim do arquivo (salvamento incremental): a edição grava só o que mudou depois dos bytes originais, que ficam intactos, e a gravação é atômica, num arquivo temporário trocado pelo original só no fim. Protege assinatura já existente e não deixa PDF pela metade se o app cair. Ideia vinda do PdfCraft (github.com/storytold/pdfcraft, MIT ou Apache), sem código de lá; em Swift, sobre o motor nativo.
+8. Miniaturas com tamanho ajustável na barra lateral e busca nos marcadores (sumário do PDF). Ideia vinda do PdfCraft, sem código de lá. Encaixa no item 1 e no 4.
