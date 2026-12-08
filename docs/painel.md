@@ -1,7 +1,7 @@
 # Painel: Review
 
 Quem escreve aqui é o coordenador do Review. Regras em CLAUDE.md.
-Atualizado: 08/12/2026 (corpus do pdf.js no a construir).
+Atualizado: 08/12/2026 (ideias do Stirling-PDF no a construir).
 
 ## Situação
 
@@ -29,12 +29,12 @@ Atualizado: 08/12/2026 (corpus do pdf.js no a construir).
 
 ## A construir
 
-1. Interface do Review sobre a fundação SwiftUI (macOS 27 no mínimo), com a personalidade do docs/briefs/personalidade.md: janela com barra lateral de miniaturas, documento na mesa, painel de Ferramentas com a ficha do PDF, botão das marcas (⌥⌘M) e selo "Conferido".
+1. Interface do Review sobre a fundação SwiftUI (macOS 27 no mínimo), com a personalidade do docs/briefs/personalidade.md: janela com barra lateral de miniaturas, documento na mesa, painel de Ferramentas com a ficha do PDF, botão das marcas (⌥⌘M) e selo "Conferido". A ficha do PDF ganha uma visão completa, aberta a partir do cartão: fontes, camadas, formulários, assinaturas e se há JavaScript. Ideia vinda do Stirling-PDF (github.com/Stirling-Tools/Stirling-PDF), sem código de lá: é Java sobre PDFBox e parte das versões tem licença comercial.
 2. Recorte da primeira versão: quais das 13 ferramentas entram primeiro. Somam-se itens pequenos: inserir página em branco, extrair páginas, sumário e marcadores, texto e imagem por cima da página, digitalizar pelo iPhone com a Câmera de Continuidade.
 3. Tarja de verdade e senha: brief próprio e revisão de outra família.
 4. Leitor com anotação básica: abrir e ler o PDF, destacar, nota, desenho e comentário, pelo PDFKit.
-5. Lote e automação: fluxos encadeados (por exemplo OCR, comprimir e tirar metadados), lote por pasta, Atalhos da Apple e Ações Rápidas no Finder.
-6. Privacidade automática, com opção de desligar: tarja de dado pessoal brasileiro (CPF, CNPJ, e-mail, telefone) e limpeza do conteúdo escondido (anexos, JavaScript, camadas ocultas). Entra na revisão de outra família junto com a tarja.
+5. Lote e automação: fluxos encadeados (por exemplo OCR, comprimir e tirar metadados), lote por pasta, Atalhos da Apple e Ações Rápidas no Finder. Sequências de ferramentas salvas com nome, para rodar de novo num arquivo ou num lote. Ideia vinda do Stirling-PDF, sem código de lá.
+6. Privacidade automática, com opção de desligar: tarja de dado pessoal brasileiro (CPF, CNPJ, e-mail, telefone) e limpeza do conteúdo escondido (anexos, JavaScript, camadas ocultas). Entra na revisão de outra família junto com a tarja. Do Stirling-PDF, sem código de lá, vêm dois detalhes: a tarja automática acha o dado por padrão de texto e usa a tarja de verdade do item 3, que apaga o conteúdo por baixo; e um comando "Sanitizar" tira num passo só JavaScript, anexos embutidos, links e metadados. Os dois pedem revisão de outra família quando forem construídos.
 7. Salvar acrescentando ao fim do arquivo (salvamento incremental): a edição grava só o que mudou depois dos bytes originais, que ficam intactos, e a gravação é atômica, num arquivo temporário trocado pelo original só no fim. Protege assinatura já existente e não deixa PDF pela metade se o app cair. Ideia vinda do PdfCraft (github.com/storytold/pdfcraft, MIT ou Apache), sem código de lá; em Swift, sobre o motor nativo.
 8. Miniaturas com tamanho ajustável na barra lateral e busca nos marcadores (sumário do PDF). Ideia vinda do PdfCraft, sem código de lá. Encaixa no item 1 e no 4.
 9. Medir travas e quedas do leitor com o corpus de testes do pdf.js (cerca de 983 PDFs públicos difíceis ou quebrados, usados pelo Firefox). Roda só na rodada de QA, por ser teste longo; os testes do dia a dia seguem curtos. Ideia vinda do PdfCraft.
