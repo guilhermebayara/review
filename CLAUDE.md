@@ -24,6 +24,7 @@ Review e Oficina são apps separados com base comum: casca de Mac, adaptador de 
 ## Fluxo
 
 - Branch de homologação: `homologacao`. Cada trabalho nasce dela em `tst-<assunto>`, abre PR com squash para a homologação e para. O merge é do Gui. Produção (`main`) por fast-forward em rodadas. Nunca force push.
+- Cada rodada de produção sobe a versão (MARKETING_VERSION no project.yml, regra "Versões" do painel-gestao.md) e acrescenta a entrada no CHANGELOG.md.
 - O PR traz o relatório com a tabela "O quê | Onde ver", com endereços completos.
 - Senha de PDF, tarja e metadados são caso de erro caro que não aparece na tela: pede o par de olhos de outra família (painel-gestao.md do gestao), com o prompt em docs/revisoes/<assunto>.md.
 - Cada achado é pesado pela seção "Peso de cada achado" do painel-gestao.md: ação imediata, trava o que vem depois, espera.

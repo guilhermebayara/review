@@ -21,6 +21,7 @@ O que foi decidido e não está no "a construir" do painel. Item grande ganha br
 
 - Versão atual do Review: 0.4.0, uma MENOR por rodada já feita (fundação, interface, bilíngue, ícone), pela regra de versões do gestao (painel-gestao.md, "Versões") (Gui). O app fica em 0.x até entrar no uso diário. A versão está em MARKETING_VERSION no project.yml.
 - Série de nomes das versões MAIORES: termos de gráfica e prova, como Prelo, Fotolito, Clichê e Registro (Gui). Só a MAIOR ganha nome, então o primeiro sai no 1.0, escolhido com o Gui na hora.
+- O Review mantém um changelog em CHANGELOG.md, na raiz, com uma entrada por versão (Gui). Cada rodada de produção atualiza o changelog junto com a versão no project.yml.
 
 ## Para depois (backlog)
 
