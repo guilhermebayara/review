@@ -1,0 +1,737 @@
+{
+  "sourceLanguage": "pt-BR",
+  "strings": {
+    "%@ conferidos": {
+      "comment": "Selo de lote; %@ é a contagem em mono, como 48/48",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ checked"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ conferidos"
+          }
+        }
+      }
+    },
+    "115 MB viraram 29 MB · em Prontos": {
+      "comment": "Exemplo de selo de lote, só no Review Debug",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "115 MB became 29 MB · in Done"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "115 MB viraram 29 MB · em Prontos"
+          }
+        }
+      }
+    },
+    "Abrir PDF": {
+      "comment": "Acessibilidade do botão da pasta",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open PDF"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir PDF"
+          }
+        }
+      }
+    },
+    "Abrir PDF (⌘O)": {
+      "comment": "Dica do botão da pasta",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open PDF (⌘O)"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir PDF (⌘O)"
+          }
+        }
+      }
+    },
+    "Ajustar à janela": {
+      "comment": "Menu Visualizar e menu do zoom",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zoom to Fit"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajustar à janela"
+          }
+        }
+      }
+    },
+    "Aumentar zoom": {
+      "comment": "Menu Visualizar",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zoom In"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aumentar zoom"
+          }
+        }
+      }
+    },
+    "Buscar ferramenta": {
+      "comment": "Menu Visualizar e campo de busca das Ferramentas",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search Tools"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buscar ferramenta"
+          }
+        }
+      }
+    },
+    "Conferido": {
+      "comment": "Título do selo de conclusão",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Checked"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conferido"
+          }
+        }
+      }
+    },
+    "Diminuir zoom": {
+      "comment": "Menu Visualizar",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zoom Out"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diminuir zoom"
+          }
+        }
+      }
+    },
+    "Esta ferramenta ainda não foi construída. Ela entra quando o recorte da primeira versão for decidido.": {
+      "comment": "Ferramenta ainda não construída",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This tool isn’t built yet. It arrives once the scope of the first version is decided."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esta ferramenta ainda não foi construída. Ela entra quando o recorte da primeira versão for decidido."
+          }
+        }
+      }
+    },
+    "Ferramentas": {
+      "comment": "Botão e título do painel de Ferramentas",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tools"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ferramentas"
+          }
+        }
+      }
+    },
+    "Ficha do PDF": {
+      "comment": "Acessibilidade da ficha do PDF",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PDF details"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ficha do PDF"
+          }
+        }
+      }
+    },
+    "Fontes": {
+      "comment": "Rótulo da ficha do PDF, em caixa alta",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fonts"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fontes"
+          }
+        }
+      }
+    },
+    "Formato": {
+      "comment": "Rótulo da ficha do PDF, em caixa alta",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Format"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Formato"
+          }
+        }
+      }
+    },
+    "Homologação": {
+      "comment": "Menu só do Review Debug",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Staging"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Homologação"
+          }
+        }
+      }
+    },
+    "Marcas da prova": {
+      "comment": "Menu Visualizar e botão da mira",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Proof Marks"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marcas da prova"
+          }
+        }
+      }
+    },
+    "Mostrar Barra Lateral": {
+      "comment": "Menu Visualizar",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show Sidebar"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar Barra Lateral"
+          }
+        }
+      }
+    },
+    "Mostrar Ferramentas": {
+      "comment": "Menu Visualizar e botão Ferramentas",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show Tools"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar Ferramentas"
+          }
+        }
+      }
+    },
+    "Mostrar Ferramentas (⌃⌘I)": {
+      "comment": "Dica do botão Ferramentas",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show Tools (⌃⌘I)"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar Ferramentas (⌃⌘I)"
+          }
+        }
+      }
+    },
+    "Mostrar barra lateral": {
+      "comment": "Acessibilidade do botão da barra lateral",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show sidebar"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar barra lateral"
+          }
+        }
+      }
+    },
+    "Mostrar barra lateral (⌃⌘S)": {
+      "comment": "Dica do botão da barra lateral",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show sidebar (⌃⌘S)"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar barra lateral (⌃⌘S)"
+          }
+        }
+      }
+    },
+    "Mostrar marcas da prova (⌥⌘M)": {
+      "comment": "Dica do botão da mira",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show proof marks (⌥⌘M)"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar marcas da prova (⌥⌘M)"
+          }
+        }
+      }
+    },
+    "Mostrar selo Conferido": {
+      "comment": "Menu Homologação, só no Review Debug",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show Checked Seal"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar selo Conferido"
+          }
+        }
+      }
+    },
+    "Mostrar selo de lote": {
+      "comment": "Menu Homologação, só no Review Debug",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show Batch Seal"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar selo de lote"
+          }
+        }
+      }
+    },
+    "Nenhuma ferramenta com “%@”.": {
+      "comment": "Busca de ferramentas sem resultado",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No tools match “%@”."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nenhuma ferramenta com “%@”."
+          }
+        }
+      }
+    },
+    "Numeração em 11 páginas · ⌘Z desfaz": {
+      "comment": "Exemplo de selo, só no Review Debug",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Numbering on 11 pages · ⌘Z undoes"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Numeração em 11 páginas · ⌘Z desfaz"
+          }
+        }
+      }
+    },
+    "Não deu para abrir este PDF": {
+      "comment": "Mesa, quando o PDF não abre",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn’t open this PDF"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não deu para abrir este PDF"
+          }
+        }
+      }
+    },
+    "O arquivo pode estar danificado ou não ser um PDF.": {
+      "comment": "Mesa, quando o PDF não abre",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The file may be damaged or may not be a PDF."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O arquivo pode estar danificado ou não ser um PDF."
+          }
+        }
+      }
+    },
+    "Ocultar Barra Lateral": {
+      "comment": "Menu Visualizar",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hide Sidebar"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ocultar Barra Lateral"
+          }
+        }
+      }
+    },
+    "Ocultar Ferramentas": {
+      "comment": "Menu Visualizar e botão Ferramentas",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hide Tools"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ocultar Ferramentas"
+          }
+        }
+      }
+    },
+    "Ocultar Ferramentas (⌃⌘I)": {
+      "comment": "Dica do botão Ferramentas",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hide Tools (⌃⌘I)"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ocultar Ferramentas (⌃⌘I)"
+          }
+        }
+      }
+    },
+    "Ocultar barra lateral": {
+      "comment": "Acessibilidade do botão da barra lateral",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hide sidebar"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ocultar barra lateral"
+          }
+        }
+      }
+    },
+    "Ocultar barra lateral (⌃⌘S)": {
+      "comment": "Dica do botão da barra lateral",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hide sidebar (⌃⌘S)"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ocultar barra lateral (⌃⌘S)"
+          }
+        }
+      }
+    },
+    "Protegido por senha. A ficha completa aparece depois de destrancar.": {
+      "comment": "Ficha do PDF com senha",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Password protected. The full details appear after unlocking."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Protegido por senha. A ficha completa aparece depois de destrancar."
+          }
+        }
+      }
+    },
+    "Página %lld": {
+      "comment": "Acessibilidade da miniatura",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Page %lld"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Página %lld"
+          }
+        }
+      }
+    },
+    "Páginas": {
+      "comment": "Rótulo da ficha do PDF, em caixa alta",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pages"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Páginas"
+          }
+        }
+      }
+    },
+    "Sem título.pdf": {
+      "comment": "Nome de documento sem arquivo",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Untitled.pdf"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sem título.pdf"
+          }
+        }
+      }
+    },
+    "Tamanho": {
+      "comment": "Rótulo da ficha do PDF, em caixa alta",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Size"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tamanho"
+          }
+        }
+      }
+    },
+    "Tamanho real": {
+      "comment": "Menu Visualizar",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Actual Size"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tamanho real"
+          }
+        }
+      }
+    },
+    "Texto": {
+      "comment": "Rótulo da ficha do PDF, em caixa alta",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Text"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Texto"
+          }
+        }
+      }
+    },
+    "Versão": {
+      "comment": "Rótulo da ficha do PDF, em caixa alta",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versão"
+          }
+        }
+      }
+    },
+    "Zoom": {
+      "comment": "Dica do menu do zoom",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zoom"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zoom"
+          }
+        }
+      }
+    },
+    "Zoom, %@": {
+      "comment": "Acessibilidade do menu do zoom; %@ é a porcentagem",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zoom, %@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zoom, %@"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

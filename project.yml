@@ -1,0 +1,94 @@
+name: Review
+options:
+  developmentLanguage: pt-BR
+  bundleIdPrefix: br.gui
+  deploymentTarget:
+    macOS: '27.0'
+settings:
+  base:
+    SWIFT_VERSION: '6.0'
+    CODE_SIGN_IDENTITY: '-'
+    CODE_SIGN_STYLE: Manual
+    ENABLE_HARDENED_RUNTIME: YES
+    MARKETING_VERSION: '0.1'
+    CURRENT_PROJECT_VERSION: '1'
+  # Dois apps do mesmo código, como no BFO e no Uai: Release é o Review de uso e Debug é a
+  # homologação (Review Debug), lado a lado no mesmo Mac.
+  configs:
+    Debug:
+      PRODUCT_BUNDLE_IDENTIFIER: br.gui.Review.debug
+    Release:
+      PRODUCT_BUNDLE_IDENTIFIER: br.gui.Review
+packages:
+  # Os módulos (Package.swift, na raiz do repositório).
+  ReviewModulos:
+    path: .
+targets:
+  Review:
+    type: application
+    platform: macOS
+    sources: [App]
+    dependencies:
+      - package: ReviewModulos
+        products: [Regras]
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: $(PRODUCT_NAME)
+        CFBundleName: $(PRODUCT_NAME)
+        # Bilíngue, seguindo o idioma do sistema (docs/decisoes.md, 07/12). Os textos estão em
+        # App/Recursos/Localizable.xcstrings, escritos em português, com o inglês ao lado. Num
+        # Mac em outro idioma, o Review abre em inglês, a região de desenvolvimento.
+        CFBundleDevelopmentRegion: en
+        CFBundleLocalizations: [en, pt-BR]
+        LSApplicationCategoryType: public.app-category.productivity
+        LSMinimumSystemVersion: $(MACOSX_DEPLOYMENT_TARGET)
+        # Ícone Lente, montado para o Icon Composer em App/AppIcon.icon (docs/briefs/icone.md).
+        CFBundleIconName: $(ASSETCATALOG_COMPILER_APPICON_NAME)
+        # Abre PDF como visualizador, sem tomar o lugar do app padrão da pessoa.
+        CFBundleDocumentTypes:
+          - CFBundleTypeName: PDF
+            CFBundleTypeRole: Viewer
+            LSHandlerRank: Alternate
+            LSItemContentTypes: [com.adobe.pdf]
+    # Os dois idiomas precisam sair no app: sem pt-BR.lproj, o sistema abre em inglês mesmo num
+    # Mac em português (PR 10). O build falha se faltar um deles.
+    postBuildScripts:
+      - name: Conferir idiomas
+        basedOnDependencyAnalysis: false
+        inputFiles:
+          - $(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/en.lproj/Localizable.strings
+          - $(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/pt-BR.lproj/Localizable.strings
+        script: |
+          for idioma in en pt-BR; do
+            arquivo="$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/$idioma.lproj/Localizable.strings"
+            if [ ! -s "$arquivo" ]; then
+              echo "error: o app saiu sem $idioma.lproj/Localizable.strings"
+              exit 1
+            fi
+          done
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: NO
+        # Marinho preenchido como cor de destaque (App/Recursos/Assets.xcassets).
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        # O Xcode acrescenta ao catálogo de textos o que aparecer de novo no código.
+        SWIFT_EMIT_LOC_STRINGS: YES
+        LOCALIZATION_PREFERS_STRING_CATALOGS: YES
+      configs:
+        Debug:
+          PRODUCT_NAME: Review Debug
+          # Variante de homologação, como no Uai: a Lente com aro e faixa DEBUG na frente.
+          ASSETCATALOG_COMPILER_APPICON_NAME: AppIconDebug
+        Release:
+          PRODUCT_NAME: Review
+          ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+schemes:
+  Review:
+    build:
+      targets:
+        Review: all
+    run:
+      config: Debug
+    archive:
+      config: Release
