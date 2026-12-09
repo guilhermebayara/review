@@ -1,7 +1,7 @@
 # Painel: Review
 
 Quem escreve aqui é o coordenador do Review. Regras em CLAUDE.md.
-Atualizado: 08/12/2026 (versão 0.4.0 e série de nomes).
+Atualizado: 09/12/2026 (prompts do Codex).
 
 ## Situação
 
@@ -9,6 +9,7 @@ Atualizado: 08/12/2026 (versão 0.4.0 e série de nomes).
 - Entrou como produto em 07/12 (código REV no projetos.md do gestao).
 - Fundação na homologação (PR 4): pacote de módulos com o intervalo de páginas em Swift e 14 testes, e o app mínimo pelo XcodeGen, no molde do BFO. Compilou limpa no Mac em 07/12, com os 14 testes passando.
 - Conceito em guilhermebayara/review-concepts, feito no Antigravity em 06/12.
+- No Codex (09/12, PR 18): revisão de outra família do leitor e da ficha (docs/revisoes/leitor-0-4.md) e construção da comparação de texto em Swift (docs/revisoes/diff-em-swift.md), que volta para revisão no Claude.
 - Avaliação do conceito (07/12): os motores de organizar e editar em pdf-lib, o parser de intervalos e o diff funcionam, com 15 testes passando. A tarja é só visual, senha, OCR e Office são simulados, e o projeto traz restos do AI Studio (Gemini e Express).
 
 ## Decisões que pesam agora
