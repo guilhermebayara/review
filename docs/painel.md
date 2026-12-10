@@ -10,7 +10,7 @@ Atualizado: 10/12/2026 (comparação de texto e terceira revisão do leitor).
 - Fundação na homologação (PR 4): pacote de módulos com o intervalo de páginas em Swift e 14 testes, e o app mínimo pelo XcodeGen, no molde do BFO. Compilou limpa no Mac em 07/12, com os 14 testes passando.
 - Conceito em guilhermebayara/review-concepts, feito no Antigravity em 06/12.
 - Comparação de texto em Swift na homologação (10/12, PR 19): Myers em espaço linear, sem limite de linhas, feita pelo Codex a partir de docs/revisoes/diff-em-swift.md e conferida pelo Claude, com 64 testes passando.
-- Leitor e ficha 0.4.0: a terceira revisão de outra família (docs/revisoes/leitor-0-4.md, 10/12) deu ok em sete itens e dúvida no item 4, sobre o commit cdc6b52 da branch tst-correcoes-leitor, que ainda está só no Mac do Gui. Entra por PR quando a branch subir.
+- Leitor e ficha 0.4.0: a terceira revisão de outra família (docs/revisoes/leitor-0-4.md, 10/12) deu ok em sete itens e dúvida no item 4, e as correções entraram na homologação (10/12, PR 21).
 - Avaliação do conceito (07/12): os motores de organizar e editar em pdf-lib, o parser de intervalos e o diff funcionam, com 15 testes passando. A tarja é só visual, senha, OCR e Office são simulados, e o projeto traz restos do AI Studio (Gemini e Express).
 
 ## Decisões que pesam agora
