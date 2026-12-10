@@ -35,6 +35,22 @@
         }
       }
     },
+    "Abrindo PDF…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opening PDF…"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrindo PDF…"
+          }
+        }
+      }
+    },
     "Abrir PDF": {
       "comment": "Acessibilidade do botão da pasta",
       "localizations": {

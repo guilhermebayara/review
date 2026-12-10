@@ -6,6 +6,23 @@ import Regras
 /// O PDFKit consulta essa permissão também nos comandos de seleção do menu contextual.
 private final class PDFDaMesa: PDFDocument {
     override var allowsCopying: Bool { false }
+
+    // PDFView percorre as páginas ao receber o documento. Resolve as referências na mesma
+    // instância que a mesa vai receber, enquanto ela ainda pertence só a esta tarefa.
+    @concurrent static func abrir(_ dados: Data, senha: String? = nil) async -> sending PDFDocument? {
+        guard !Task.isCancelled, let documento = PDFDaMesa(data: dados) else { return nil }
+        if documento.isLocked {
+            guard let senha else { return documento }
+            guard documento.unlock(withPassword: senha) else { return nil }
+        }
+        if let pdf = documento.documentRef {
+            for indice in 0..<pdf.numberOfPages {
+                guard !Task.isCancelled else { return nil }
+                _ = pdf.page(at: indice + 1)
+            }
+        }
+        return documento
+    }
 }
 
 /// O estado de uma janela de documento: o PDF, a página atual, o zoom, a ficha e o selo.
@@ -15,9 +32,9 @@ private final class PDFDaMesa: PDFDocument {
 @Observable
 final class ModeloDoLeitor {
     private let dados: Data
-    @ObservationIgnored private(set) lazy var documento: PDFDocument? = PDFDaMesa(data: dados)
-    private var desbloqueioConcluido = false
-    var bloqueado: Bool { !desbloqueioConcluido && documento?.isLocked == true }
+    private(set) var documento: PDFDocument?
+    private(set) var abrindo = true
+    var bloqueado: Bool { documento?.isLocked == true }
     let nomeDoArquivo: String
     /// Tamanho e versão aparecem na abertura. A tarefa da janela completa a ficha.
     private(set) var ficha: FichaDoPDF?
@@ -41,7 +58,7 @@ final class ModeloDoLeitor {
     @ObservationIgnored private let leitura: LeituraDePaginas
 
     /// Leve de propósito: o SwiftUI pode criar o modelo mais de uma vez antes de guardar um.
-    /// A mesa abre os bytes no primeiro acesso ao modelo que ficou na janela.
+    /// A tarefa da janela abre os bytes só no modelo que ficou na tela.
     init(dados: Data, arquivo: URL?) {
         self.dados = dados
         nomeDoArquivo = arquivo?.lastPathComponent ?? String(localized: "Sem título.pdf")
@@ -51,10 +68,18 @@ final class ModeloDoLeitor {
 
     isolated deinit { tarefaDoSelo?.cancel() }
 
+    func abrir() async {
+        guard abrindo else { return }
+        let aberto = await PDFDaMesa.abrir(dados)
+        guard !Task.isCancelled else { return }
+        documento = aberto
+        abrindo = false
+    }
+
     func destrancar(_ senha: String) async -> Bool {
-        guard let documento, await leitura.destrancar(senha), !Task.isCancelled,
-              documento.unlock(withPassword: senha) else { return false }
-        desbloqueioConcluido = true
+        guard bloqueado, await leitura.destrancar(senha),
+              let aberto = await PDFDaMesa.abrir(dados, senha: senha), !Task.isCancelled else { return false }
+        documento = aberto
         return true
     }
 

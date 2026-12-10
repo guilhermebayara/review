@@ -53,7 +53,8 @@ struct JanelaDoDocumento: View {
             modelo.ferramentasVisiveis = ferramentasVisiveis
             modelo.barraVisivel = barraVisivel
         }
-        .task(id: modelo.bloqueado) { await modelo.preparar() }
+        .task { await modelo.abrir() }
+        .task(id: modelo.documento.map(ObjectIdentifier.init)) { await modelo.preparar() }
         .onDisappear { modelo.encerrar() }
         .onChange(of: modelo.ferramentasVisiveis) { _, visiveis in ferramentasVisiveis = visiveis }
         .onChange(of: modelo.barraVisivel) { _, visivel in barraVisivel = visivel }
@@ -65,7 +66,9 @@ struct JanelaDoDocumento: View {
     @ViewBuilder
     private var mesa: some View {
         Group {
-            if modelo.documento == nil {
+            if modelo.abrindo {
+                ProgressView("Abrindo PDF…")
+            } else if modelo.documento == nil {
                 ContentUnavailableView(
                     "Não deu para abrir este PDF",
                     systemImage: "doc.questionmark",
@@ -95,6 +98,7 @@ struct DesbloqueioDoPDF: View {
             Label("PDF protegido por senha", systemImage: "lock")
             SecureField("Senha do PDF", text: $senha)
                 .onSubmit { enviar() }
+            if tentativa != nil { ProgressView("Abrindo PDF…") }
             if recusada { Text("Senha incorreta. Tente novamente.") }
             Button("Destrancar") { enviar() }
                 .disabled(tentativa != nil || senha.isEmpty)

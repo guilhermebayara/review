@@ -50,9 +50,50 @@ final class MesaPDF: PDFView {
         }
     }
 
-    isolated deinit {
+    private func removerObservadores() {
         observadores.forEach(NotificationCenter.default.removeObserver)
+        observadores.removeAll()
         if let observadorDaRolagem { NotificationCenter.default.removeObserver(observadorDaRolagem) }
+        observadorDaRolagem = nil
+        areaObservada = nil
+    }
+
+    isolated deinit { removerObservadores() }
+
+    func desmontar() {
+        removerObservadores()
+        aoMudarPagina = nil
+        aoMudarEscala = nil
+        restauracaoPendente = nil
+        delegate = nil
+        document = nil
+    }
+
+    // O PDFKit também monta ações de consulta e serviços com o texto selecionado.
+    // Conserva os títulos traduzidos e os alvos nativos das ações locais de visualização.
+    private static let acoesLocais: Set<String> = [
+        "zoomIn:", "zoomOut:", "_setAutoSize:", "_setActualSize:",
+        "_setSinglePage:", "_setSinglePageScrolling:", "_setDoublePage:", "_setDoublePageScrolling:",
+        "goToNextPage:", "goToPreviousPage:",
+    ]
+
+    override func menu(for event: NSEvent) -> NSMenu? {
+        guard let original = super.menu(for: event) else { return nil }
+        let local = NSMenu()
+        local.allowsContextMenuPlugIns = false
+        local.automaticallyInsertsWritingToolsItems = false
+        var separar = false
+        for item in original.items {
+            if item.isSeparatorItem {
+                separar = !local.items.isEmpty
+            } else if item.submenu == nil, let acao = item.action,
+                      Self.acoesLocais.contains(NSStringFromSelector(acao)), let copia = item.copy() as? NSMenuItem {
+                if separar { local.addItem(.separator()) }
+                local.addItem(copia)
+                separar = false
+            }
+        }
+        return local
     }
 
     // A seleção do documento fica na mesa.
@@ -220,7 +261,7 @@ final class MesaPDF: PDFView {
     /// A rolagem do PDFView não avisa por notificação própria: as marcas acompanham pelos
     /// limites da área de rolagem.
     private func observarRolagem() {
-        guard let area = documentView?.enclosingScrollView?.contentView, area !== areaObservada else { return }
+        guard document != nil, let area = documentView?.enclosingScrollView?.contentView, area !== areaObservada else { return }
         if let observadorDaRolagem { NotificationCenter.default.removeObserver(observadorDaRolagem) }
         area.postsBoundsChangedNotifications = true
         observadorDaRolagem = observar(NSView.boundsDidChangeNotification, objeto: area) { $0.redesenharMarcas() }
@@ -300,6 +341,10 @@ struct LeitorPDF: NSViewRepresentable {
         modelo.conectar(mesa)
         mesa.marcas.ligadas = marcasLigadas
         return mesa
+    }
+
+    static func dismantleNSView(_ mesa: MesaPDF, coordinator: ()) {
+        mesa.desmontar()
     }
 
     func updateNSView(_ mesa: MesaPDF, context: Context) {
