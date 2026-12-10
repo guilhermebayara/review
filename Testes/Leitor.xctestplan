@@ -1,0 +1,57 @@
+{
+  "configurations": [
+    {
+      "id": "2D7EBC65-B6EA-4DC8-921E-539B506D22DF",
+      "name": "pt-BR",
+      "options": {
+        "language": "pt-BR",
+        "region": "BR",
+        "environmentVariableEntries": [
+          {
+            "key": "IDIOMA_DO_TESTE",
+            "value": "pt-BR"
+          }
+        ]
+      }
+    },
+    {
+      "id": "D15B6EF2-EF2F-4BB3-BBEB-08C591B3EA27",
+      "name": "en",
+      "options": {
+        "language": "en",
+        "region": "US",
+        "environmentVariableEntries": [
+          {
+            "key": "IDIOMA_DO_TESTE",
+            "value": "en"
+          }
+        ]
+      }
+    },
+    {
+      "id": "668E71EE-3B1B-44C7-A7BC-CD47DB912295",
+      "name": "de",
+      "options": {
+        "language": "de",
+        "region": "DE",
+        "environmentVariableEntries": [
+          {
+            "key": "IDIOMA_DO_TESTE",
+            "value": "de"
+          }
+        ]
+      }
+    }
+  ],
+  "defaultOptions": {},
+  "testTargets": [
+    {
+      "target": {
+        "containerPath": "container:Review.xcodeproj",
+        "identifier": "F4FA0BF7FFC61EAB94DC8712",
+        "name": "LeitorTestes"
+      }
+    }
+  ],
+  "version": 1
+}

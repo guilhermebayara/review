@@ -49,7 +49,7 @@ private func marcadores(_ texto: String) -> [String] {
 /// String(localized:) e dos rótulos da ficha. Interpolação vira %@, ou %lld quando é conta.
 private func textosDoApp() throws -> Set<String> {
     let padrao = try NSRegularExpression(pattern:
-        #"(?:(?<![A-Za-z])(?:Text|Button|Toggle|Label|TextField|ContentUnavailableView|CommandMenu|help|accessibilityLabel|item)\(|String\(localized:)\s*"((?:[^"\\]|\\.)*)""#)
+        #"(?:(?<![A-Za-z])(?:Text|Button|Toggle|Label|ProgressView|TextField|SecureField|ContentUnavailableView|CommandMenu|help|accessibilityLabel|item)\(|String\(localized:)\s*"((?:[^"\\]|\\.)*)""#)
     var textos = Set<String>()
     let arquivos = FileManager.default.enumerator(at: raiz.appendingPathComponent("App"), includingPropertiesForKeys: nil)
     while let arquivo = arquivos?.nextObject() as? URL {

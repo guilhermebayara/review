@@ -4,7 +4,7 @@ import Regras
 
 /// A ficha do PDF no topo das Ferramentas: formato, páginas, tamanho, texto, fontes e versão.
 /// O app lê pelo PDFKit e pelo Core Graphics; a escrita de cada valor está no módulo Regras.
-struct FichaDoPDF: Equatable {
+struct FichaDoPDF: Equatable, Sendable {
     var formato: String
     var paginas: String
     var tamanho: String
@@ -19,52 +19,90 @@ struct FichaDoPDF: Equatable {
     /// Amostra para saber se o texto é pesquisável.
     static let amostraDeTexto = 8
 
-    @MainActor
-    static func ler(_ documento: PDFDocument, bytes: Int) -> FichaDoPDF {
+    static func inicial(_ documento: PDFDocument, bytes: Int) -> FichaDoPDF {
+        FichaDoPDF(formato: "?", paginas: "?", tamanho: TamanhoDeArquivo.texto(bytes: bytes, idioma: .doApp),
+                   texto: "?", fontes: "?",
+                   versao: VersaoDoPDF.texto(maior: documento.majorVersion, menor: documento.minorVersion),
+                   protegido: documento.isLocked)
+    }
+
+    static func formatoDa(_ pagina: PDFPage, idioma: Idioma = .doApp) -> String {
+        let caixa = pagina.bounds(for: .cropBox)
+        return FormatoDePapel.nome(largura: caixa.width, altura: caixa.height, idioma: idioma)
+    }
+}
+
+/// Documento de trabalho exclusivo desta janela. Só os bytes são compartilhados com a mesa.
+/// As páginas, os recursos Core Graphics e a renderização ficam serializados neste ator.
+actor LeituraDePaginas {
+    private let dados: Data
+    private lazy var documento = PDFDocument(data: dados)
+
+    init(dados: Data) { self.dados = dados }
+
+    func destrancar(_ senha: String) -> Bool {
+        guard let documento else { return false }
+        return !documento.isLocked || documento.unlock(withPassword: senha)
+    }
+
+    func lerFicha() async -> FichaDoPDF? {
+        guard !Task.isCancelled, let documento, !documento.isLocked else { return nil }
         let idioma = Idioma.doApp
-        let tamanho = TamanhoDeArquivo.texto(bytes: bytes, idioma: idioma)
-        let versao = VersaoDoPDF.texto(maior: documento.majorVersion, menor: documento.minorVersion)
-
-        // Com senha de abertura, nada além do tamanho e da versão aparece antes de destrancar.
-        guard !documento.isLocked else {
-            return FichaDoPDF(formato: "?", paginas: "?", tamanho: tamanho, texto: "?", fontes: "?", versao: versao, protegido: true)
-        }
-
+        var ficha = FichaDoPDF.inicial(documento, bytes: dados.count)
         let total = documento.pageCount
-        let lidas = min(total, limiteDePaginas)
+        let lidas = min(total, FichaDoPDF.limiteDePaginas)
 
         var formatos: [String] = []
         formatos.reserveCapacity(lidas)
         for indice in 0..<lidas {
+            guard !Task.isCancelled else { return nil }
             guard let pagina = documento.page(at: indice) else { continue }
-            formatos.append(formatoDa(pagina, idioma: idioma))
+            formatos.append(FichaDoPDF.formatoDa(pagina, idioma: idioma))
+            if indice.isMultiple(of: 16) { await Task.yield() }
         }
 
-        let amostra = min(total, amostraDeTexto)
+        let amostra = min(total, FichaDoPDF.amostraDeTexto)
         var comTexto = 0
         for indice in 0..<amostra {
+            guard !Task.isCancelled else { return nil }
             let texto = documento.page(at: indice)?.string ?? ""
             if texto.contains(where: { !$0.isWhitespace }) { comTexto += 1 }
+            await Task.yield()
         }
 
         let fontes = documento.documentRef.map { LeitorDeFontes.contar($0, limite: lidas) } ?? (total: 0, embutidas: 0)
 
-        return FichaDoPDF(
-            formato: FormatoDePapel.resumo(formatos, idioma: idioma),
-            paginas: String(total),
-            tamanho: tamanho,
-            texto: TextoDoPDF(paginasComTexto: comTexto, paginasLidas: amostra).texto(em: idioma),
-            fontes: FontesDoPDF.resumo(total: fontes.total, embutidas: fontes.embutidas, idioma: idioma),
-            versao: versao,
-            protegido: false
-        )
+        guard !Task.isCancelled else { return nil }
+        ficha.formato = FormatoDePapel.resumo(formatos, idioma: idioma)
+        ficha.paginas = String(total)
+        ficha.texto = TextoDoPDF(paginasComTexto: comTexto, paginasLidas: amostra).texto(em: idioma)
+        ficha.fontes = FontesDoPDF.resumo(total: fontes.total, embutidas: fontes.embutidas, idioma: idioma)
+        return ficha
     }
 
-    /// O formato de uma página, pela área visível (crop box).
-    @MainActor
-    static func formatoDa(_ pagina: PDFPage, idioma: Idioma = .doApp) -> String {
+    func miniatura(_ indice: Int, largura: CGFloat) -> CGImage? {
+        guard !Task.isCancelled, let documento, !documento.isLocked,
+              (0..<documento.pageCount).contains(indice), let pagina = documento.page(at: indice),
+              let tamanho = GeometriaDaMiniatura.tamanho(pagina, largura: largura) else { return nil }
+        let imagem = pagina.thumbnail(of: tamanho, for: .cropBox)
+        return imagem.cgImage(forProposedRect: nil, context: nil, hints: nil)
+    }
+}
+
+enum GeometriaDaMiniatura {
+    static func proporcao(_ pagina: PDFPage) -> CGFloat? {
         let caixa = pagina.bounds(for: .cropBox)
-        return FormatoDePapel.nome(largura: Double(caixa.width), altura: Double(caixa.height), idioma: idioma)
+        guard caixa.width.isFinite, caixa.height.isFinite, caixa.width > 0, caixa.height > 0 else { return nil }
+        let razao = pagina.rotation.isMultiple(of: 180) ? caixa.height / caixa.width : caixa.width / caixa.height
+        return razao.isFinite && razao > 0 ? razao : nil
+    }
+
+    static func tamanho(_ pagina: PDFPage, largura: CGFloat) -> CGSize? {
+        guard largura.isFinite, largura > 0, let razao = proporcao(pagina) else { return nil }
+        // Pede resolução dupla para Retina e mantém ambos os lados dentro do limite.
+        let limite: CGFloat = 512
+        let base = min(limite, largura * 2, limite / razao)
+        return CGSize(width: max(1, base), height: max(1, min(limite, base * razao)))
     }
 }
 
@@ -77,12 +115,16 @@ enum LeitorDeFontes {
         guard paginas > 0 else { return (0, 0) }
 
         var fontes: [String: Bool] = [:]
+        var visitados = Set<CGPDFDictionaryRef>()
         for numero in 1...paginas {
+            if Task.isCancelled { break }
             guard let pagina = documento.page(at: numero)?.dictionary,
                   let recursos = herdado(pagina, "Resources"),
-                  let dicionarioDeFontes = dicionario(recursos, "Font") else { continue }
+                  let dicionarioDeFontes = dicionario(recursos, "Font"),
+                  visitados.insert(dicionarioDeFontes).inserted else { continue }
 
             CGPDFDictionaryApplyBlock(dicionarioDeFontes, { _, objeto, _ in
+                guard !Task.isCancelled else { return false }
                 var fonte: CGPDFDictionaryRef?
                 guard CGPDFObjectGetValue(objeto, .dictionary, &fonte), let fonte else { return true }
                 let nome = FontesDoPDF.nomeSemSubconjunto(nomeBase(fonte) ?? "sem nome \(fontes.count)")

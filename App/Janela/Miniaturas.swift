@@ -111,12 +111,13 @@ private struct Miniatura: View {
                     Image(nsImage: imagem)
                         .resizable()
                         .interpolation(.high)
+                        .scaledToFit()
                 }
             }
             .clipShape(.rect(cornerRadius: 3))
             .shadow(color: .black.opacity(0.2), radius: 2, y: 1)
             .task(id: indice) {
-                imagem = modelo.miniatura(indice, largura: espaco.size.width)
+                imagem = await modelo.miniatura(indice, largura: espaco.size.width)
             }
         }
         .aspectRatio(1 / modelo.proporcao(indice), contentMode: .fit)

@@ -2,6 +2,11 @@ import AppKit
 import PDFKit
 import SwiftUI
 
+/// O padrão do PDFKit entrega URLs ao navegador do sistema.
+private final class DelegadoDaMesa: NSObject, PDFViewDelegate {
+    func pdfViewWillClick(onLink sender: PDFView, with url: URL) {}
+}
+
 /// A mesa do revisor: o PDFView do sistema sobre a cor da mesa, com as marcas da prova por cima
 /// (grade de 24 pt fora da folha e quatro cantoneiras em ciano 14 pt para fora de cada página).
 /// As marcas ligam e desligam juntas pelo botão da mira ou por ⌥⌘M.
@@ -9,7 +14,10 @@ final class MesaPDF: PDFView {
     var aoMudarPagina: ((Int) -> Void)?
     var aoMudarEscala: ((CGFloat, Bool) -> Void)?
 
+    private let delegadoDaMesa = DelegadoDaMesa()
     let marcas = MarcasDaProva()
+    private var observadores: [NSObjectProtocol] = []
+    private var observadorDaRolagem: NSObjectProtocol?
     private weak var areaObservada: NSClipView?
     /// Se a mesa já foi posta no começo do documento depois de ganhar tamanho.
     private var posicionada = false
@@ -26,11 +34,74 @@ final class MesaPDF: PDFView {
         marcas.mesa = self
         addSubview(marcas)
 
-        let central = NotificationCenter.default
-        central.addObserver(self, selector: #selector(paginaMudou), name: .PDFViewPageChanged, object: self)
-        central.addObserver(self, selector: #selector(escalaMudou), name: .PDFViewScaleChanged, object: self)
-        central.addObserver(self, selector: #selector(redesenharMarcas), name: .PDFViewVisiblePagesChanged, object: self)
-        central.addObserver(self, selector: #selector(documentoMudou), name: .PDFViewDocumentChanged, object: self)
+        delegate = delegadoDaMesa
+        observadores = [
+            observar(.PDFViewPageChanged, objeto: self) { $0.paginaMudou() },
+            observar(.PDFViewScaleChanged, objeto: self) { $0.escalaMudou() },
+            observar(.PDFViewVisiblePagesChanged, objeto: self) { $0.redesenharMarcas() },
+            observar(.PDFViewDocumentChanged, objeto: self) { $0.documentoMudou() },
+        ]
+    }
+
+    private func observar(_ aviso: Notification.Name, objeto: AnyObject,
+                          acao: @escaping @MainActor @Sendable (MesaPDF) -> Void) -> NSObjectProtocol {
+        NotificationCenter.default.addObserver(forName: aviso, object: objeto, queue: .main) { [weak self] _ in
+            MainActor.assumeIsolated { if let self { acao(self) } }
+        }
+    }
+
+    private func removerObservadores() {
+        observadores.forEach(NotificationCenter.default.removeObserver)
+        observadores.removeAll()
+        if let observadorDaRolagem { NotificationCenter.default.removeObserver(observadorDaRolagem) }
+        observadorDaRolagem = nil
+        areaObservada = nil
+    }
+
+    isolated deinit { removerObservadores() }
+
+    func desmontar() {
+        removerObservadores()
+        aoMudarPagina = nil
+        aoMudarEscala = nil
+        restauracaoPendente = nil
+        delegate = nil
+        document = nil
+    }
+
+    // O PDFKit também monta ações de consulta e serviços com o texto selecionado.
+    // Conserva os títulos traduzidos e os alvos nativos das ações locais de visualização.
+    private static let acoesLocais: Set<String> = [
+        "zoomIn:", "zoomOut:", "_setAutoSize:", "_setActualSize:",
+        "_setSinglePage:", "_setSinglePageScrolling:", "_setDoublePage:", "_setDoublePageScrolling:",
+        "goToNextPage:", "goToPreviousPage:",
+    ]
+
+    override func menu(for event: NSEvent) -> NSMenu? {
+        guard let original = super.menu(for: event) else { return nil }
+        let local = NSMenu()
+        local.allowsContextMenuPlugIns = false
+        local.automaticallyInsertsWritingToolsItems = false
+        var separar = false
+        for item in original.items {
+            if item.isSeparatorItem {
+                separar = !local.items.isEmpty
+            } else if item.submenu == nil, let acao = item.action,
+                      Self.acoesLocais.contains(NSStringFromSelector(acao)), let copia = item.copy() as? NSMenuItem {
+                if separar { local.addItem(.separator()) }
+                local.addItem(copia)
+                separar = false
+            }
+        }
+        return local
+    }
+
+    // A seleção do documento fica na mesa.
+    override func copy(_ sender: Any?) {}
+
+    override func perform(_ action: PDFAction) {
+        guard !(action is PDFActionURL), !(action is PDFActionRemoteGoTo) else { return }
+        super.perform(action)
     }
 
     @available(*, unavailable)
@@ -39,7 +110,7 @@ final class MesaPDF: PDFView {
     // Sem override de `document`: o PDFKit lê essa propriedade fora da thread principal (na
     // detecção de campos de formulário), e um override numa view do main actor derruba o app.
     // A troca de documento chega pelo aviso PDFViewDocumentChanged.
-    @objc private func documentoMudou() {
+    private func documentoMudou() {
         posicionada = false
         needsLayout = true
         observarRolagem()
@@ -61,7 +132,7 @@ final class MesaPDF: PDFView {
         // rolagem fica onde o cálculo com tamanho zero deixou, e o documento abria no meio.
         // Na primeira vez com tamanho de verdade, a mesa vai para a página 1, ajustada à janela.
         // É intencional abrir sempre assim: lembrar a última posição fica para o leitor completo.
-        if !posicionada, document != nil, bounds.width > 0, bounds.height > 0 {
+        if !posicionada, document?.isLocked == false, bounds.width > 0, bounds.height > 0 {
             posicionada = true
             Task { @MainActor [weak self] in self?.irParaOComeco() }
         }
@@ -84,7 +155,7 @@ final class MesaPDF: PDFView {
     /// redimensionada), o PDFView refaz o zoom ajustado e perdia o lugar. O ponto do documento
     /// que estava no alto da mesa continua no alto depois da mudança; o zoom pode mudar.
     override func setFrameSize(_ novoTamanho: NSSize) {
-        guard posicionada, document != nil, novoTamanho != frame.size, frame.size.width > 0,
+        guard posicionada, document?.isLocked == false, novoTamanho != frame.size, frame.size.width > 0,
               let ancora = restauracaoPendente ?? ancoraAtual() else {
             super.setFrameSize(novoTamanho)
             return
@@ -124,7 +195,7 @@ final class MesaPDF: PDFView {
 
     /// Página 1, do topo, ajustada à janela, com a margem de cima à vista para as cantoneiras.
     func irParaOComeco() {
-        guard let primeira = document?.page(at: 0) else { return }
+        guard let document, !document.isLocked, document.pageCount > 0, let primeira = document.page(at: 0) else { return }
         autoScales = true
         go(to: primeira)
         rolarAoTopo()
@@ -170,19 +241,19 @@ final class MesaPDF: PDFView {
 
     // MARK: - Avisos
 
-    @objc private func paginaMudou() {
+    private func paginaMudou() {
         observarRolagem()
-        guard let documento = document, let pagina = currentPage else { return }
+        guard let documento = document, !documento.isLocked, let pagina = currentPage else { return }
         aoMudarPagina?(documento.index(for: pagina))
         marcas.needsDisplay = true
     }
 
-    @objc private func escalaMudou() {
+    private func escalaMudou() {
         aoMudarEscala?(scaleFactor, autoScales)
         marcas.needsDisplay = true
     }
 
-    @objc private func redesenharMarcas() {
+    private func redesenharMarcas() {
         observarRolagem()
         marcas.needsDisplay = true
     }
@@ -190,12 +261,10 @@ final class MesaPDF: PDFView {
     /// A rolagem do PDFView não avisa por notificação própria: as marcas acompanham pelos
     /// limites da área de rolagem.
     private func observarRolagem() {
-        guard let area = documentView?.enclosingScrollView?.contentView, area !== areaObservada else { return }
-        if let anterior = areaObservada {
-            NotificationCenter.default.removeObserver(self, name: NSView.boundsDidChangeNotification, object: anterior)
-        }
+        guard document != nil, let area = documentView?.enclosingScrollView?.contentView, area !== areaObservada else { return }
+        if let observadorDaRolagem { NotificationCenter.default.removeObserver(observadorDaRolagem) }
         area.postsBoundsChangedNotifications = true
-        NotificationCenter.default.addObserver(self, selector: #selector(redesenharMarcas), name: NSView.boundsDidChangeNotification, object: area)
+        observadorDaRolagem = observar(NSView.boundsDidChangeNotification, objeto: area) { $0.redesenharMarcas() }
         areaObservada = area
     }
 }
@@ -217,7 +286,7 @@ final class MarcasDaProva: NSView {
     override func hitTest(_ point: NSPoint) -> NSView? { nil }
 
     override func draw(_ dirtyRect: NSRect) {
-        guard ligadas, let mesa, mesa.document != nil,
+        guard ligadas, let mesa, mesa.document?.isLocked == false,
               let contexto = NSGraphicsContext.current?.cgContext else { return }
 
         let paginas = mesa.visiblePages
@@ -272,6 +341,10 @@ struct LeitorPDF: NSViewRepresentable {
         modelo.conectar(mesa)
         mesa.marcas.ligadas = marcasLigadas
         return mesa
+    }
+
+    static func dismantleNSView(_ mesa: MesaPDF, coordinator: ()) {
+        mesa.desmontar()
     }
 
     func updateNSView(_ mesa: MesaPDF, context: Context) {

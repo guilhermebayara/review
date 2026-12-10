@@ -136,7 +136,7 @@ struct CartaoDaFicha: View {
                 .font(Mono.fonte(11.5))
                 .lineLimit(1)
                 .minimumScaleFactor(0.85)
-                .textSelection(.enabled)
+                .textSelection(.disabled)
         }
         .accessibilityElement(children: .combine)
     }

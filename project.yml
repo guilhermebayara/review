@@ -69,6 +69,7 @@ targets:
           done
     settings:
       base:
+        PRODUCT_MODULE_NAME: Review
         GENERATE_INFOPLIST_FILE: NO
         # Marinho preenchido como cor de destaque (App/Recursos/Assets.xcassets).
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
@@ -83,11 +84,28 @@ targets:
         Release:
           PRODUCT_NAME: Review
           ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+  LeitorTestes:
+    type: bundle.unit-test
+    platform: macOS
+    sources: [Testes/LeitorTestes]
+    dependencies:
+      - target: Review
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: br.gui.Review.LeitorTestes
+      configs:
+        Debug:
+          TEST_HOST: $(BUILT_PRODUCTS_DIR)/Review Debug.app/Contents/MacOS/Review Debug
 schemes:
   Review:
     build:
       targets:
         Review: all
+    test:
+      testPlans:
+        - path: Testes/Leitor.xctestplan
+          defaultPlan: true
     run:
       config: Debug
     archive:

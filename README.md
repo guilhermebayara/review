@@ -40,3 +40,9 @@ Testes dos módulos, pelo pacote, sem compilar o app (rodam também no Linux):
 ```bash
 swift test --scratch-path build/pacote
 ```
+
+Testes do leitor no Mac, com o app Debug em português, em inglês e com preferência por alemão:
+
+```bash
+xcodebuild -project Review.xcodeproj -scheme Review -derivedDataPath build -destination 'platform=macOS' test
+```
