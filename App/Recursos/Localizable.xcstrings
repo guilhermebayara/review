@@ -137,6 +137,22 @@
         }
       }
     },
+    "Destrancar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unlock"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Destrancar"
+          }
+        }
+      }
+    },
     "Diminuir zoom": {
       "comment": "Menu Visualizar",
       "localizations": {
@@ -562,6 +578,22 @@
         }
       }
     },
+    "PDF protegido por senha": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Password-protected PDF"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PDF protegido por senha"
+          }
+        }
+      }
+    },
     "Protegido por senha. A ficha completa aparece depois de destrancar.": {
       "comment": "Ficha do PDF com senha",
       "localizations": {
@@ -626,6 +658,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sem título.pdf"
+          }
+        }
+      }
+    },
+    "Senha do PDF": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PDF password"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Senha do PDF"
+          }
+        }
+      }
+    },
+    "Senha incorreta. Tente novamente.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Incorrect password. Try again."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Senha incorreta. Tente novamente."
           }
         }
       }

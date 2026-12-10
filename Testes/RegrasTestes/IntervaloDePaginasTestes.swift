@@ -102,6 +102,19 @@ struct IntervaloDePaginasTestes {
         #expect(erro("1-99999999999999999999", 5) == .intervaloAlemDoTotal(trecho: "1-99999999999999999999", total: 5))
     }
 
+    @Test("Espaço não separável e traço Unicode") func unicode() throws {
+        #expect(try ler("1\u{a0}-\u{a0}2", 2).indices == [0, 1])
+        #expect(erro("1–2", 2) == .formatoInvalido(trecho: "1–2"))
+    }
+
+    @Test("Limite de Int nos dois extremos") func limite() throws {
+        let maximo = String(Int.max)
+        #expect(try ler("\(maximo)-\(maximo)", Int.max).indices == [Int.max - 1])
+        for trecho in ["\(maximo)-\(maximo)0", "\(maximo)0-\(maximo)"] {
+            #expect(erro(trecho, Int.max) == .intervaloAlemDoTotal(trecho: trecho, total: Int.max))
+        }
+    }
+
     @Test("Mensagens com singular e plural")
     func mensagens() {
         #expect(erro("2", 1)?.mensagem(em: .portugues) == "A página 2 excede o total de 1 página do documento.")

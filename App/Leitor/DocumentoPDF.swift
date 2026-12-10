@@ -9,7 +9,11 @@ struct DocumentoPDF: FileDocument {
     let dados: Data
 
     init(configuration: ReadConfiguration) throws {
-        guard let dados = configuration.file.regularFileContents else {
+        try self.init(arquivo: configuration.file)
+    }
+
+    init(arquivo: FileWrapper) throws {
+        guard arquivo.isRegularFile, let dados = arquivo.regularFileContents else {
             throw CocoaError(.fileReadCorruptFile)
         }
         self.dados = dados

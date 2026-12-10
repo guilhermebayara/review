@@ -127,9 +127,9 @@ public enum IntervaloDePaginas {
             guard lados.count == 2, soDigitos(lados[0]), soDigitos(lados[1]) else {
                 throw .formatoInvalido(trecho: nome)
             }
-            // Um lado grande demais para Int passa do total, e a conferência fica igual à do conceito.
-            let inicio = Int(lados[0]) ?? Int.max
-            let fim = Int(lados[1]) ?? Int.max
+            guard let inicio = Int(lados[0]), let fim = Int(lados[1]) else {
+                throw .intervaloAlemDoTotal(trecho: nome, total: totalDePaginas)
+            }
             guard inicio >= 1, fim >= 1 else { throw .intervaloAbaixoDeUm(trecho: nome) }
             guard inicio <= fim else { throw .intervaloInvertido(trecho: nome, inicio: inicio, fim: fim) }
             guard fim <= totalDePaginas else { throw .intervaloAlemDoTotal(trecho: nome, total: totalDePaginas) }

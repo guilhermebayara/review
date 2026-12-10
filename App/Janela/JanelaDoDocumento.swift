@@ -49,11 +49,12 @@ struct JanelaDoDocumento: View {
         .navigationTitle(modelo.nomeDoArquivo)
         .focusedSceneValue(modelo)
         .frame(minWidth: 960, minHeight: 620)
-        .task {
+        .onAppear {
             modelo.ferramentasVisiveis = ferramentasVisiveis
             modelo.barraVisivel = barraVisivel
-            modelo.preparar()
         }
+        .task(id: modelo.bloqueado) { await modelo.preparar() }
+        .onDisappear { modelo.encerrar() }
         .onChange(of: modelo.ferramentasVisiveis) { _, visiveis in ferramentasVisiveis = visiveis }
         .onChange(of: modelo.barraVisivel) { _, visivel in barraVisivel = visivel }
         .onChange(of: modelo.buscaPedida) { _, pedida in
@@ -70,6 +71,8 @@ struct JanelaDoDocumento: View {
                     systemImage: "doc.questionmark",
                     description: Text("O arquivo pode estar danificado ou não ser um PDF.")
                 )
+            } else if modelo.bloqueado {
+                DesbloqueioDoPDF(modelo: modelo)
             } else {
                 LeitorPDF(modelo: modelo, marcasLigadas: marcas)
             }
@@ -77,6 +80,38 @@ struct JanelaDoDocumento: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Color(nsColor: .mesa))
         .seloConferido(modelo.selo)
+    }
+}
+
+/// O documento da mesa e o documento de trabalho são destrancados com a mesma entrada.
+struct DesbloqueioDoPDF: View {
+    let modelo: ModeloDoLeitor
+    @State private var senha = ""
+    @State private var tentativa: String?
+    @State private var recusada = false
+
+    var body: some View {
+        VStack(spacing: 12) {
+            Label("PDF protegido por senha", systemImage: "lock")
+            SecureField("Senha do PDF", text: $senha)
+                .onSubmit { enviar() }
+            if recusada { Text("Senha incorreta. Tente novamente.") }
+            Button("Destrancar") { enviar() }
+                .disabled(tentativa != nil || senha.isEmpty)
+        }
+        .frame(width: 240)
+        .task(id: tentativa) {
+            guard let tentativa else { return }
+            recusada = !(await modelo.destrancar(tentativa))
+            self.tentativa = nil
+        }
+    }
+
+    private func enviar() {
+        guard tentativa == nil, !senha.isEmpty else { return }
+        tentativa = senha
+        senha = ""
+        recusada = false
     }
 }
 
@@ -141,7 +176,7 @@ private struct BarraDoDocumento: View {
                 .fixedSize()
                 .help("Zoom")
                 .accessibilityLabel("Zoom, \(modelo.porcentagem)")
-                .disabled(modelo.documento == nil)
+                .disabled(modelo.totalDePaginas == 0)
             }
 
             Button {

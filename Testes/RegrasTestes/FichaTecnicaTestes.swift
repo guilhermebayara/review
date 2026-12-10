@@ -42,6 +42,15 @@ struct FichaTecnicaTestes {
         #expect(TamanhoDeArquivo.texto(bytes: 3_250_000_000, idioma: .portugues) == "3,3 GB")
     }
 
+    @Test("Fronteiras de tamanho nos dois idiomas") func fronteiras() {
+        for idioma in [Idioma.portugues, .ingles] {
+            #expect(TamanhoDeArquivo.texto(bytes: -1, idioma: idioma) == "0 bytes")
+            #expect(TamanhoDeArquivo.texto(bytes: 999_999, idioma: idioma) == idioma.texto("1,0 MB", "1.0 MB"))
+            #expect(TamanhoDeArquivo.texto(bytes: 9_950_000, idioma: idioma) == "10 MB")
+        }
+        #expect(TamanhoDeArquivo.texto(bytes: Int.max, idioma: .portugues) == "9223372 TB")
+    }
+
     // MARK: - Formato
 
     @Test("Formatos conhecidos, em pé e deitados", arguments: [
@@ -60,6 +69,18 @@ struct FichaTecnicaTestes {
     @Test("Fora dos conhecidos, em milímetros")
     func milimetros() {
         #expect(FormatoDePapel.nome(largura: 283.46, altura: 425.2, idioma: .portugues) == "100×150 mm")
+    }
+
+    @Test("A4 deitado na fronteira de 3 pontos") func folga() {
+        for largura in [844.88, 844.89] {
+            #expect(FormatoDePapel.nome(largura: largura, altura: 595.28, idioma: .ingles) == "A4")
+        }
+        #expect(FormatoDePapel.nome(largura: 844.90, altura: 595.28, idioma: .ingles) == "298×210 mm")
+    }
+
+    @Test("Dimensões inválidas ou fora do alcance", arguments: [0.0, -1, 1e20, .infinity, .nan])
+    func dimensaoInvalida(_ lado: Double) {
+        #expect(FormatoDePapel.nome(largura: 612, altura: lado, idioma: .portugues) == "?")
     }
 
     @Test("Resumo do documento")

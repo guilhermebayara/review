@@ -38,7 +38,7 @@ public enum TamanhoDeArquivo {
 
     /// Divisão com arredondamento para o mais próximo, meio para cima.
     private static func arredondar(_ valor: Int, _ divisor: Int) -> Int {
-        (valor + divisor / 2) / divisor
+        valor / divisor + (valor % divisor >= divisor / 2 ? 1 : 0)
     }
 }
 
@@ -58,12 +58,14 @@ public enum FormatoDePapel {
     private static let folga = 3.0
 
     public static func nome(largura: Double, altura: Double, idioma: Idioma) -> String {
+        guard largura > 0, altura > 0,
+              let larguraMM = milimetros(largura), let alturaMM = milimetros(altura) else { return "?" }
         let menor = min(largura, altura)
         let maior = max(largura, altura)
         for formato in conhecidos where abs(formato.menor - menor) <= folga && abs(formato.maior - maior) <= folga {
             return idioma.texto(formato.portugues, formato.ingles)
         }
-        return "\(milimetros(largura))×\(milimetros(altura)) mm"
+        return "\(larguraMM)×\(alturaMM) mm"
     }
 
     /// O formato do documento inteiro: o nome comum a todas as páginas, ou "misto".
@@ -72,8 +74,8 @@ public enum FormatoDePapel {
         return nomes.allSatisfy { $0 == primeiro } ? primeiro : idioma.texto("misto", "mixed")
     }
 
-    private static func milimetros(_ pontos: Double) -> Int {
-        Int((pontos * 25.4 / 72).rounded())
+    private static func milimetros(_ pontos: Double) -> Int? {
+        Int(exactly: (pontos * 25.4 / 72).rounded())
     }
 }
 

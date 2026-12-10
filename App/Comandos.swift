@@ -30,16 +30,16 @@ struct ComandosDoReview: Commands {
 
             Button("Tamanho real") { leitor?.tamanhoReal() }
                 .keyboardShortcut("0")
-                .disabled(leitor?.documento == nil)
+                .disabled((leitor?.totalDePaginas ?? 0) == 0)
             Button("Aumentar zoom") { leitor?.aumentarZoom() }
                 .keyboardShortcut("+")
-                .disabled(leitor?.documento == nil)
+                .disabled((leitor?.totalDePaginas ?? 0) == 0)
             Button("Diminuir zoom") { leitor?.diminuirZoom() }
                 .keyboardShortcut("-")
-                .disabled(leitor?.documento == nil)
+                .disabled((leitor?.totalDePaginas ?? 0) == 0)
             Button("Ajustar à janela") { leitor?.ajustarAJanela() }
                 .keyboardShortcut("9")
-                .disabled(leitor?.documento == nil)
+                .disabled((leitor?.totalDePaginas ?? 0) == 0)
 
             Divider()
 
