@@ -12,7 +12,8 @@ App/               o app (SwiftUI), gerado pelo XcodeGen a partir do project.yml
   Recursos/        catálogo de recursos, com o marinho como cor de destaque, e o catálogo de
                    textos (Localizable.xcstrings), em português com o inglês ao lado
 Fontes/Regras      funções puras, só a biblioteca padrão: intervalo de páginas, textos da ficha,
-                   numeração em mono e catálogo das ferramentas, nos dois idiomas (Idioma.swift)
+                   numeração em mono e catálogo das ferramentas, nos dois idiomas (Idioma.swift).
+                   Também compara texto linha a linha entre versões de um PDF.
 Testes/RegrasTestes  testes do módulo Regras, em Swift Testing
 Package.swift      os módulos, de que o app depende
 project.yml        o projeto do Xcode, pelo XcodeGen
