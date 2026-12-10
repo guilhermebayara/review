@@ -1,7 +1,7 @@
 # Painel: Review
 
 Quem escreve aqui é o coordenador do Review. Regras em CLAUDE.md.
-Atualizado: 09/12/2026 (prompts do Codex).
+Atualizado: 10/12/2026 (comparação de texto e terceira revisão do leitor).
 
 ## Situação
 
@@ -9,7 +9,8 @@ Atualizado: 09/12/2026 (prompts do Codex).
 - Entrou como produto em 07/12 (código REV no projetos.md do gestao).
 - Fundação na homologação (PR 4): pacote de módulos com o intervalo de páginas em Swift e 14 testes, e o app mínimo pelo XcodeGen, no molde do BFO. Compilou limpa no Mac em 07/12, com os 14 testes passando.
 - Conceito em guilhermebayara/review-concepts, feito no Antigravity em 06/12.
-- No Codex (09/12, PR 18): revisão de outra família do leitor e da ficha (docs/revisoes/leitor-0-4.md) e construção da comparação de texto em Swift (docs/revisoes/diff-em-swift.md), que volta para revisão no Claude.
+- Comparação de texto em Swift na homologação (10/12, PR 19): Myers em espaço linear, sem limite de linhas, feita pelo Codex a partir de docs/revisoes/diff-em-swift.md e conferida pelo Claude, com 64 testes passando.
+- Leitor e ficha 0.4.0: a terceira revisão de outra família (docs/revisoes/leitor-0-4.md, 10/12) deu ok em sete itens e dúvida no item 4, sobre o commit cdc6b52 da branch tst-correcoes-leitor, que ainda está só no Mac do Gui. Entra por PR quando a branch subir.
 - Avaliação do conceito (07/12): os motores de organizar e editar em pdf-lib, o parser de intervalos e o diff funcionam, com 15 testes passando. A tarja é só visual, senha, OCR e Office são simulados, e o projeto traz restos do AI Studio (Gemini e Express).
 
 ## Decisões que pesam agora
@@ -41,3 +42,4 @@ Atualizado: 09/12/2026 (prompts do Codex).
 7. Salvar acrescentando ao fim do arquivo (salvamento incremental): a edição grava só o que mudou depois dos bytes originais, que ficam intactos, e a gravação é atômica, num arquivo temporário trocado pelo original só no fim. Protege assinatura já existente e não deixa PDF pela metade se o app cair. Ideia vinda do PdfCraft (github.com/storytold/pdfcraft, MIT ou Apache), sem código de lá; em Swift, sobre o motor nativo.
 8. Miniaturas com tamanho ajustável na barra lateral e busca nos marcadores (sumário do PDF). Ideia vinda do PdfCraft, sem código de lá. Encaixa no item 1 e no 4.
 9. Medir travas e quedas do leitor com o corpus de testes do pdf.js (cerca de 983 PDFs públicos difíceis ou quebrados, usados pelo Firefox). Roda só na rodada de QA, por ser teste longo; os testes do dia a dia seguem curtos. Ideia vinda do PdfCraft.
+10. Leitor, dois pontos da terceira revisão que esperam: a queda intermitente em PDFTileSurface, vista só fora do app, se confirma ou não com o app completo no Mac e no corpus do item 9; e o PDF de 20 mil páginas leva uns 10 s até a primeira página, fora da linha principal e com a janela respondendo, o que vale olhar quando o leitor for mexido de novo.
